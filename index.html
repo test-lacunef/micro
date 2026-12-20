@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro test final</title>
+<meta name="claude:search" content="Microeconomics multiple-choice practice site for the final exam, in the style of driving-theory test websites. Four blocks (past exams, topics 1 to 3, topics 4 to 6 and a mixed block of 50) plus a mistakes list you repeat until it reaches zero. Each answer is corrected instantly with a short explanation, and an EN/ES switch translates everything, including abbreviations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#141a2b,#e8ecf5);--mute:light-dark(#566078,#a0a9bf);--line:light-dark(#dde3ee,#27304a);--card:light-dark(#f4f6fb,#161d2e);--brand:#1d3f8f;--lime:#ffc79a;--acc:#f26b1d;--ok:light-dark(#0f7a4a,#4fd08f);--okbg:light-dark(#e3f4ea,#12301f);--bad:#e5484d;--badbg:light-dark(#ffe9e4,#3a1d17);--badink:light-dark(#a3301c,#ffb3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--brand);color:#fff;padding:20px 16px 30px}
+.wrap{max-width:860px;margin:0 auto}
+.hrow{display:flex;justify-content:flex-end;margin-bottom:10px}
+.lang{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+header h1{font-size:clamp(32px,6vw,48px);color:#fff}
+header p{margin:8px 0 0;color:var(--lime);max-width:60ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+</style>
+<header><div class="wrap">
+<div class="hrow"><div class="lang" role="group" aria-label="Language"><button id="l-en" data-l="0">EN</button><button id="l-es" data-l="1">ES</button></div></div>
+<h1 id="h1">Micro · final exam test</h1>
+<p id="sub">Each question is corrected instantly. The ones you miss go to your mistakes list until you get them right.</p>
+<div class="bar" id="totals"></div>
+</div></header>
+
+<style>
+main{padding:24px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:190px;transition:transform .12s}
+.sec:hover{transform:translateY(-2px)}
+.sec h2{font-size:24px}
+.sec .sub{color:var(--mute);font-size:14px}
+.sec .n{font-family:"Inter Tight";font-size:40px;font-weight:700;margin-top:auto;line-height:1}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc)}
+.sec.fail{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sec.fail .sub{color:var(--lime)}
+.sec.fail.zero{background:var(--card);color:var(--ink);border-color:var(--line)}
+.sec.fail.zero .sub{color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:22px}
+.link{background:none;border:0;text-decoration:underline;color:var(--mute);padding:8px 0;font-size:14px}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.top .t{font-weight:600}
+.top .c{margin-left:auto;color:var(--mute);font-size:14px}
+.qprog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.qprog i{display:block;height:100%;background:var(--acc)}
+:root[data-theme=dark] .qprog i{background:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qprog i{background:var(--acc)}}
+.src{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.q{font-size:clamp(18px,2.6vw,21px);font-weight:500;line-height:1.45;margin:0 0 18px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--mute)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:13px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.no b{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--badbg);color:var(--badink)}
+.fb strong{display:block;font-size:17px;margin-bottom:4px}
+.fb p{margin:6px 0 0;color:var(--ink)}
+.next{margin-top:18px;width:100%;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:15px;font-weight:600;min-height:50px}
+.ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;margin-top:10px;min-height:48px}
+.end{text-align:center;padding:30px 0}
+.end .big{font-family:"Inter Tight";font-size:72px;font-weight:700;line-height:1}
+.end p{color:var(--mute)}
+</style>
+
+<script>
+/* EXÁMENES REALES — [EN, ES] */
+const Q_REAL=[
+{id:"m1",s:"real",src:["Mock 2025","Mock 2025"],
+q:["The Engel curve shows the relationship between...","La curva de Engel muestra la relación entre..."],
+o:[["the consumer's income and their optimal consumption of a good.","the prices of two goods.","the optimal consumption of two goods.","the marginal rate of substitution and the consumer's income.","None of the previous answers is correct."],
+["la renta del consumidor y su consumo óptimo de un bien.","los precios de dos bienes.","el consumo óptimo de dos bienes.","la relación marginal de sustitución y la renta del consumidor.","Ninguna de las respuestas anteriores es correcta."]],a:0,
+e:["The Engel curve relates income (I) to the optimal quantity demanded of a good, holding prices constant.","La curva de Engel relaciona la renta (I) con la cantidad óptima demandada de un bien, con los precios constantes."]},
+{id:"m2",s:"real",src:["Mock 2025","Mock 2025"],
+q:["You have a fixed budget to spend on coffee (x) and croissants (y). Both prices increase by 8%, while your budget is unchanged. What happens to your budget line?","Tienes un presupuesto fijo para café (x) y cruasanes (y). Los dos precios suben un 8% y tu presupuesto no cambia. ¿Qué le pasa a tu recta presupuestaria?"],
+o:[["It shifts downward, and its slope remains unchanged.","It becomes steeper, and the y-intercept remains unchanged.","It becomes flatter, and the x-intercept remains unchanged.","It shifts upward, and its slope remains unchanged.","It remains exactly as before."],
+["Se desplaza hacia abajo y su pendiente no cambia.","Se vuelve más inclinada y el corte con el eje y no cambia.","Se vuelve más plana y el corte con el eje x no cambia.","Se desplaza hacia arriba y su pendiente no cambia.","Se queda exactamente igual."]],a:0,
+e:["If both prices rise in the same proportion, px/py does not change (same slope), but I/px and I/py fall: the budget line shifts inward in parallel.","Si los dos precios suben en la misma proporción, px/py no cambia (misma pendiente), pero I/px e I/py bajan: la recta presupuestaria se desplaza en paralelo hacia dentro."]},
+{id:"m3",s:"real",src:["Mock 2025","Mock 2025"],
+q:["The cross-price elasticity of demand for butter with respect to margarine is 0.81. What does this imply?","La elasticidad cruzada de la demanda de mantequilla respecto a la margarina es 0,81. ¿Qué implica?"],
+o:[["If the price of margarine increases by 1%, the demand for butter increases by less than 1%.","Margarine is an inferior good.","The price of margarine has no effect on the demand for butter.","Butter and margarine are complementary goods.","None of the previous answers is correct."],
+["Si el precio de la margarina sube un 1%, la demanda de mantequilla sube menos de un 1%.","La margarina es un bien inferior.","El precio de la margarina no afecta a la demanda de mantequilla.","La mantequilla y la margarina son bienes complementarios.","Ninguna de las respuestas anteriores es correcta."]],a:0,
+e:["Cross-price elasticity = 0.81 → if the price of margarine rises 1%, butter demand rises 0.81% (less than 1%). Positive → substitutes, not complements.","Elasticidad cruzada = 0,81 → si el precio de la margarina sube un 1%, la demanda de mantequilla sube un 0,81% (menos de un 1%). Positiva → bienes sustitutivos, no complementarios."]},
+{id:"m4",s:"real",src:["Mock 2025","Mock 2025"],
+q:["Consider a firm's production process. If the marginal product of labor is constant, then...","Considera el proceso de producción de una empresa. Si el producto marginal del trabajo es constante, entonces..."],
+o:[["Each additional worker is less productive than the previously hired worker.","The total product of labor is constant as well.","Hiring more workers does not increase the firm's output.","The average product of labor is constant as well.","None of the previous answers is correct."],
+["Cada trabajador adicional es menos productivo que el anterior.","El producto total del trabajo también es constante.","Contratar más trabajadores no aumenta la producción.","El producto medio del trabajo también es constante.","Ninguna de las respuestas anteriores es correcta."]],a:3,
+e:["If MPL is constant, every worker adds the same amount, so the average product (APL = q/L) is also constant and equal to MPL. Total product keeps rising, it is not constant.","Si el PMgL es constante, cada trabajador añade lo mismo, así que el producto medio (PMeL = q/L) también es constante e igual al PMgL. El producto total sigue subiendo, no es constante."]},
+{id:"m5",s:"real",src:["Mock 2025","Mock 2025"],
+q:["Imagine a firm's isocost line with labor (L) on the x-axis and capital (K) on the y-axis. What happens as we move along the isocost line to the right?","Imagina la recta isocoste de una empresa con trabajo (L) en el eje x y capital (K) en el eje y. ¿Qué ocurre al movernos hacia la derecha a lo largo de la isocoste?"],
+o:[["The firm uses less capital and more labor.","The firm's cost decreases.","The firm's production level (q) remains constant.","The isocost line becomes steeper.","None of the previous answers is correct."],
+["La empresa usa menos capital y más trabajo.","El coste de la empresa disminuye.","El nivel de producción (q) se mantiene constante.","La isocoste se vuelve más inclinada.","Ninguna de las respuestas anteriores es correcta."]],a:0,
+e:["The isocost has a negative slope (−w/r): moving right means more L and less K at the same cost. What keeps q constant is the isoquant, not the isocost.","La isocoste tiene pendiente negativa (−w/r): moverse a la derecha es más L y menos K con el mismo coste. Lo que mantiene q constante es la isocuanta, no la isocoste."]},
+{id:"m6",s:"real",src:["Mock 2025","Mock 2025"],
+q:["In a perfectly competitive market, why does each firm face a horizontal demand curve?","En un mercado de competencia perfecta, ¿por qué cada empresa se enfrenta a una curva de demanda horizontal?"],
+o:[["Because the market price is set by the government.","Because each firm's marginal cost is constant.","Because the market demand curve is also horizontal.","Because the supply curve is perfectly inelastic.","None of the previous answers is correct."],
+["Porque el gobierno fija el precio de mercado.","Porque el coste marginal de cada empresa es constante.","Porque la curva de demanda de mercado también es horizontal.","Porque la curva de oferta es perfectamente inelástica.","Ninguna de las respuestas anteriores es correcta."]],a:4,
+e:["Each firm is tiny relative to the market (price taker): it can sell any quantity at the market price. None of the reasons a–d is correct.","Cada empresa es muy pequeña respecto al mercado (precio-aceptante): puede vender lo que quiera al precio de mercado. Ninguna de las razones a–d es la correcta."]},
+{id:"m7",s:"real",src:["Mock 2025","Mock 2025"],
+q:["In a perfectly competitive market, what happens if the government imposes a tax?","En un mercado de competencia perfecta, ¿qué ocurre si el gobierno introduce un impuesto?"],
+o:[["The equilibrium quantity increases.","Total surplus (CS + PS + tax revenue) remains unchanged.","The price that consumers pay is higher than the price that producers receive.","Producers become better off, but consumers become worse off.","Taxes have no effect in perfect competition."],
+["La cantidad de equilibrio aumenta.","El excedente total (EC + EP + recaudación) no cambia.","El precio que pagan los consumidores es mayor que el que reciben los productores.","Los productores mejoran, pero los consumidores empeoran.","Los impuestos no tienen efecto en competencia perfecta."]],a:2,
+e:["The tax creates a wedge: consumers pay P + t and producers receive P. Quantity falls, a DWL appears (total surplus falls) and both sides lose.","El impuesto abre una cuña: los consumidores pagan P + t y los productores reciben P. La cantidad baja, aparece una PIE (el excedente total cae) y los dos lados pierden."]},
+{id:"m8",s:"real",src:["Mock 2025","Mock 2025"],
+q:["Suppose we are in the long run. If a firm has a positive producer surplus, what can we conclude about its profit?","Supón que estamos en el largo plazo. Si una empresa tiene un excedente del productor positivo, ¿qué podemos concluir sobre su beneficio?"],
+o:[["The profit is positive.","The profit is negative (the firm incurs a loss).","The profit is zero.","Nothing, because producer surplus and profit are unrelated.","They are related, but we do not have enough information."],
+["El beneficio es positivo.","El beneficio es negativo (la empresa tiene pérdidas).","El beneficio es cero.","Nada, porque el excedente del productor y el beneficio no están relacionados.","Están relacionados, pero no hay información suficiente."]],a:0,
+e:["PS = profit + fixed cost. In the long run there are no fixed costs, so PS = profit → if PS > 0, profit > 0.","EP = beneficio + coste fijo. En el largo plazo no hay costes fijos, así que EP = beneficio → si EP > 0, beneficio > 0."]},
+{id:"m9",s:"real",src:["Mock 2025","Mock 2025"],
+q:["Graph: total revenue R(q) starts at 0 and is concave (it rises but flattens). Total cost C(q) starts at a positive value on the vertical axis and is convex. The two curves cross at q1.\n\nWhich statement is correct?","Gráfico: el ingreso total R(q) empieza en 0 y es cóncavo (sube cada vez menos). El coste total C(q) empieza en un valor positivo del eje vertical y es convexo. Las dos curvas se cortan en q1.\n\n¿Qué afirmación es correcta?"],
+o:[["Quantity q1 maximizes the firm's profit.","The firm operates in a perfectly competitive market.","The firm has a fixed cost.","The firm's profit increases when q increases.","More than one of the previous answers is correct."],
+["La cantidad q1 maximiza el beneficio.","La empresa está en un mercado de competencia perfecta.","La empresa tiene un coste fijo.","El beneficio aumenta cuando q aumenta.","Más de una de las respuestas anteriores es correcta."]],a:2,
+e:["C(0) > 0 → there is a fixed cost. At q1, R = C (profit = 0), so it is not the maximum. R is concave, not a straight line, so it is not perfect competition (there R = P·q).","C(0) > 0 → hay coste fijo. En q1, R = C (beneficio = 0), así que no es el máximo. R es cóncava, no una recta, así que no es competencia perfecta (ahí R = P·q)."]},
+{id:"e1",s:"real",src:["Past exam · Monopoly","Examen real · Monopolio"],
+q:["Which of the following statements characterizes a monopoly market?","¿Cuál de las siguientes afirmaciones caracteriza a un mercado con monopolio?"],
+o:[["The marginal revenue from selling the product equals the average revenue.","The price of the goods is above the marginal cost of production.","It is easy to open a business and sell in the market.","No profits can be made in the long-run equilibrium.","None of the above."],
+["El ingreso marginal de vender el producto corresponde al ingreso medio.","El precio de los bienes está por encima del coste marginal de producción.","Es fácil abrir un negocio y vender en el mercado.","No se pueden obtener beneficios en el equilibrio de largo plazo.","Ninguna de las anteriores."]],a:1,
+e:["In monopoly MR < P and output is where MR = MC, so P > MC (there is a markup). The other options describe perfect competition.","En monopolio IMg < P y se produce donde IMg = CMg, así que P > CMg (hay margen). Las demás opciones describen competencia perfecta."]},
+{id:"e2",s:"real",src:["Past exam · Preferences","Examen real · Preferencias"],
+q:["Graph: the indifference curves are L-shaped, with corners at (1,1), (2,2), (3,3) and (4,4) (x on the horizontal axis, y on the vertical axis).\n\nWhich statement is correct?","Gráfico: las curvas de indiferencia tienen forma de L, con vértices en (1,1), (2,2), (3,3) y (4,4) (x en el eje horizontal, y en el vertical).\n\n¿Qué afirmación es correcta?"],
+o:[["The MRS decreases smoothly as we move right along an indifference curve.","The MRS is always 1.","The consumer is indifferent between the bundles (4,2) and (3,2).","Goods X and Y are perfect substitutes.","None of the above."],
+["La RMS disminuye de forma continua al movernos a la derecha por una curva de indiferencia.","La RMS es siempre 1.","El consumidor es indiferente entre las cestas (4,2) y (3,2).","Los bienes X e Y son sustitutivos perfectos.","Ninguna de las anteriores."]],a:2,
+e:["They are perfect complements (L shape). (4,2) and (3,2) lie on the horizontal arm of the curve with corner (2,2): same utility, so the consumer is indifferent.","Son complementarios perfectos (forma de L). (4,2) y (3,2) están en el tramo horizontal de la curva con vértice en (2,2): misma utilidad, así que es indiferente."]},
+{id:"e3",s:"real",src:["Past exam · Isocost","Examen real · Isocoste"],
+q:["An isocost line (L on the x-axis, K on the y-axis) cuts the K-axis at K = 4 and the L-axis at L = 20. The rental rate of capital is r = 20 € per hour. What is the hourly wage w?","Una recta isocoste (L en el eje x, K en el eje y) corta el eje K en K = 4 y el eje L en L = 20. El alquiler del capital es r = 20 € por hora. ¿Cuál es el salario por hora w?"],
+o:[["1 €","10 €","5 €","4 €","None of the above."],["1 €","10 €","5 €","4 €","Ninguna de las anteriores."]],a:3,
+e:["Total cost = r · 4 = 80. L-intercept: C/w = 20 → w = 80/20 = 4 €.","Coste total = r · 4 = 80. Corte con L: C/w = 20 → w = 80/20 = 4 €."]},
+{id:"e4",s:"real",src:["Past exam · Shutdown","Examen real · Cierre"],
+q:["A firm in the short run has negative profits (a loss). What should it do?","Una empresa en el corto plazo tiene beneficios negativos (pérdidas). ¿Qué debería hacer?"],
+o:[["Always shut down when profits are negative.","Keep producing as long as the market price is below average variable cost.","Keep producing as long as marginal cost equals marginal revenue.","Keep producing as long as the loss is smaller than the fixed costs.","None of the above."],
+["Cerrar siempre que los beneficios sean negativos.","Seguir produciendo mientras el precio de mercado sea inferior al coste variable medio.","Seguir produciendo siempre que el coste marginal sea igual al ingreso marginal.","Seguir produciendo mientras la pérdida sea menor que los costes fijos.","Ninguna de las anteriores."]],a:3,
+e:["If it shuts down it loses the whole fixed cost. It should keep producing if it loses less than FC, which is the same as P ≥ min AVC.","Si cierra, pierde todo el coste fijo. Le conviene seguir si pierde menos que el CF, lo que equivale a P ≥ mín CVMe."]},
+{id:"e5",s:"real",src:["Past exam · Budget constraint","Examen real · Restricción presupuestaria"],
+q:["José Vicente has a monthly budget of 400 € for taxis and metro. A taxi ride costs 20 € and a metro ticket costs 2.50 €. He spends 80% of his budget on taxis. How many metro tickets does he buy each month?","José Vicente tiene un presupuesto de 400 € al mes para taxis y metro. Cada viaje en taxi cuesta 20 € y cada billete de metro 2,50 €. Gasta el 80% de su presupuesto en taxis. ¿Cuántos billetes de metro compra al mes?"],
+o:[["20","32","22","40","None of the above."],["20","32","22","40","Ninguna de las anteriores."]],a:1,
+e:["He spends 20% of 400 = 80 € on the metro. 80 / 2.5 = 32 tickets.","En metro gasta el 20% de 400 = 80 €. 80 / 2,5 = 32 billetes."]},
+{id:"e6",s:"real",src:["Past exam · Price elasticity","Examen real · Elasticidad precio"],
+q:["Same budget (400 €, 80% on taxis). The metro ticket price falls to 2 € and José Vicente keeps spending 80% of his budget on taxis. His price elasticity of demand for metro tickets is:","Mismo presupuesto (400 €, 80% en taxis). El billete de metro baja a 2 € y José Vicente sigue gastando el 80% en taxis. Su elasticidad precio de la demanda de billetes de metro es:"],
+o:[["−1","0","−1.25","−0.8","Not enough information."],["−1","0","−1,25","−0,8","No hay información suficiente."]],a:0,
+e:["Spending on the metro stays at 80 € even though the price falls: if spending does not change, demand is unit elastic → ε = −1.","El gasto en metro sigue siendo 80 € aunque baje el precio: si el gasto no cambia, la demanda tiene elasticidad unitaria → ε = −1."]},
+{id:"e7",s:"real",src:["Past exam · Cross-price elasticity","Examen real · Elasticidad cruzada"],
+q:["José Vicente keeps spending 80% of his budget on taxis after the metro price fell. This means taxi rides and metro tickets are:","José Vicente sigue gastando el 80% de su presupuesto en taxis después de que bajara el precio del metro. Esto significa que los taxis y los billetes de metro son:"],
+o:[["complements.","substitutes.","inferior goods.","independent goods.","None of the above."],["complementarios.","sustitutivos.","bienes inferiores.","bienes independientes.","Ninguna de las anteriores."]],a:3,
+e:["The metro price fell and the number of taxi rides did not change (same spending, same price) → cross-price elasticity = 0 → independent goods.","Bajó el precio del metro y la cantidad de taxis no cambió (mismo gasto, mismo precio) → elasticidad cruzada = 0 → bienes independientes."]},
+{id:"e8",s:"real",src:["Past exam · Utility maximization","Examen real · Maximización de utilidad"],
+q:["You spend all your income on X and Y. X costs 1 € and Y costs 5 €. MUx = 5 and MUy = 20 regardless of consumption. You consume positive amounts of both. Is your bundle optimal?","Gastas toda tu renta en X e Y. X cuesta 1 € e Y cuesta 5 €. UMgx = 5 y UMgy = 20 sea cual sea tu consumo. Consumes cantidades positivas de ambos. ¿Es óptima tu cesta?"],
+o:[["No, you should buy more X and less Y.","No, you should buy less X and more Y.","No, you should buy only Y.","Yes.","No, you should buy less of both goods."],
+["No, deberías comprar más X y menos Y.","No, deberías comprar menos X y más Y.","No, deberías comprar solo Y.","Sí.","No, deberías comprar menos de ambos bienes."]],a:0,
+e:["MUx/px = 5/1 = 5 and MUy/py = 20/5 = 4. The last euro yields more in X → more X and less Y.","UMgx/px = 5/1 = 5 y UMgy/py = 20/5 = 4. El último euro rinde más en X → más X y menos Y."]},
+{id:"b1",s:"real",src:["Past exam · Price elasticity","Examen real · Elasticidad precio"],
+q:["For good x, the price elasticity of demand is −0.3. If the price of x increases by 10%, what happens to total expenditure on x?","Para el bien x, la elasticidad precio de la demanda es −0,3. Si el precio de x sube un 10%, ¿qué ocurre con el gasto total en x?"],
+o:[["It remains the same, because demand is unit elastic.","It decreases, because demand is elastic.","It increases, because demand falls by less than the price rises.","It decreases, because demand falls by more than the price rises."],
+["Se mantiene igual, porque la demanda tiene elasticidad unitaria.","Disminuye, porque la demanda es elástica.","Aumenta, porque la demanda cae menos de lo que sube el precio.","Disminuye, porque la demanda cae más de lo que sube el precio."]],a:2,
+e:["|ε| = 0.3 < 1 → inelastic. Quantity falls 3% while the price rises 10% → spending P·Q rises.","|ε| = 0,3 < 1 → inelástica. La cantidad baja un 3% y el precio sube un 10% → el gasto P·Q sube."]},
+{id:"b2",s:"real",src:["Past exam · Cross-price elasticity","Examen real · Elasticidad cruzada"],
+q:["When the price of coffee rises, María buys less tea. What is the relationship between coffee and tea?","Cuando sube el precio del café, María compra menos té. ¿Qué relación hay entre el café y el té?"],
+o:[["They are complementary goods, since the cross-price elasticity is negative.","They are substitute goods, since the cross-price elasticity is positive.","Coffee is an inferior good and tea is a normal good.","They are independent goods, since the cross-price elasticity is zero."],
+["Son bienes complementarios, ya que la elasticidad cruzada es negativa.","Son bienes sustitutivos, ya que la elasticidad cruzada es positiva.","El café es un bien inferior y el té un bien normal.","Son bienes independientes, ya que la elasticidad cruzada es cero."]],a:0,
+e:["One price rises and the quantity of the other falls → cross-price elasticity < 0 → complements.","Sube el precio de uno y baja la cantidad del otro → elasticidad cruzada < 0 → complementarios."]},
+{id:"b3",s:"real",src:["Past exam · Utility maximization","Examen real · Maximización de utilidad"],
+q:["Bruno's utility function is u(x, y) = x·y². The prices of x and y are equal. Which statement is correct?","La función de utilidad de Bruno es u(x, y) = x·y². Los precios de x e y son iguales. ¿Qué afirmación es correcta?"],
+o:[["(5, 7) can be Bruno's optimal choice for some income I.","Bruno always buys the same amount of x and y, since they have the same price.","(2, 4) can be Bruno's optimal bundle for some income I.","x and y are complementary goods."],
+["(5, 7) puede ser la elección óptima de Bruno para alguna renta I.","Bruno siempre compra la misma cantidad de x e y, ya que tienen el mismo precio.","(2, 4) puede ser la cesta óptima de Bruno para alguna renta I.","x e y son bienes complementarios."]],a:2,
+e:["MRS = MUx/MUy = y²/2xy = y/2x. Optimum: y/2x = px/py = 1 → y = 2x. (2,4) satisfies it, (5,7) does not.","RMS = UMgx/UMgy = y²/2xy = y/2x. Óptimo: y/2x = px/py = 1 → y = 2x. (2,4) lo cumple, (5,7) no."]},
+{id:"b4",s:"real",src:["Past exam · MRTS","Examen real · RMST"],
+q:["A firm optimally produces a target quantity with MRTS = 1/3. One machine breaks down and cannot be replaced, so the firm must hire more workers. How many workers must it hire to keep the same output?","Una empresa produce de forma óptima una cantidad objetivo con RMST = 1/3. Se le estropea una máquina que no puede reemplazar, así que debe contratar más trabajadores. ¿Cuántos necesita para mantener la producción?"],
+o:[["5","3","1","Not enough information."],["5","3","1","La información es insuficiente."]],a:1,
+e:["MRTS = MPL/MPK = 1/3 → one machine produces as much as 3 workers. Replacing 1 machine takes 3 workers.","RMST = PMgL/PMgK = 1/3 → una máquina produce lo mismo que 3 trabajadores. Para sustituir 1 máquina hacen falta 3."]},
+{id:"b5",s:"real",src:["Past exam · Cost minimization","Examen real · Minimización de costes"],
+q:["A firm has the production function F(L, K) = K + 5L. The price of capital is 10. For which wage would the firm use only labor?","Una empresa tiene la función de producción F(L, K) = K + 5L. El precio del capital es 10. ¿Con qué salario usaría únicamente trabajo?"],
+o:[["100","95","55","45"],["100","95","55","45"]],a:3,
+e:["Perfect substitutes → corner solution. Only L if MPL/w > MPK/r: 5/w > 1/10 → w < 50. Only 45 works.","Sustitutivos perfectos → solución de esquina. Solo L si PMgL/w > PMgK/r: 5/w > 1/10 → w < 50. Solo 45 lo cumple."]},
+{id:"b6",s:"real",src:["Past exam · Monopoly and taxes","Examen real · Monopolio e impuestos"],
+q:["A monopoly has strictly increasing marginal costs. A per-unit tax on output is introduced. Which statement is correct?","Un monopolio tiene costes marginales estrictamente crecientes. Se introduce un impuesto por unidad producida. ¿Qué afirmación es correcta?"],
+o:[["Consumer surplus will decrease and producer surplus will decrease.","If the tax is chosen correctly, the competitive price and output can be restored.","The monopolist sets a higher price and produces less, without consumers being affected.","Consumer surplus will increase and producer surplus will decrease."],
+["El excedente del consumidor disminuirá y el excedente del productor disminuirá.","Si el impuesto se elige correctamente, se pueden restaurar el precio y la producción de competencia perfecta.","El monopolista fijará un precio más alto y producirá menos, sin que los consumidores se vean afectados.","El excedente del consumidor aumentará y el del productor disminuirá."]],a:0,
+e:["The tax raises MC: the monopolist produces less and charges more. Consumers pay more (CS ↓) and the monopolist earns less (PS ↓). Reaching the competitive quantity would need a subsidy, not a tax.","El impuesto sube el CMg: el monopolista produce menos y cobra más. Los consumidores pagan más (EC ↓) y el monopolista gana menos (EP ↓). Para llegar a la cantidad competitiva haría falta una subvención, no un impuesto."]},
+{id:"o1",s:"real",src:["Past exam · Utility maximization","Examen real · Maximización de utilidad"],
+q:["Pedro consumes x and y. At the bundle (6, 2) his MRS (in absolute value) is 3. Prices are px = 2 and py = 1, and the bundle is within his budget. To maximize utility, Pedro should:","Pedro consume x e y. En la cesta (6, 2) su RMS (en valor absoluto) es 3. Los precios son px = 2 y py = 1, y la cesta está dentro de su presupuesto. Para maximizar su utilidad, Pedro debería:"],
+o:[["Consume more x and less y.","Consume more y and less x.","Keep the bundle (6, 2), since it is within the budget.","It cannot be determined without knowing his income."],
+["Consumir más x y menos y.","Consumir más y y menos x.","Mantener la cesta (6, 2), ya que está dentro del presupuesto.","No se puede saber sin conocer su renta."]],a:0,
+e:["MRS = 3 > px/py = 2: Pedro values x more than its market cost → more x and less y.","RMS = 3 > px/py = 2: Pedro valora la x más de lo que cuesta en el mercado → más x y menos y."]},
+{id:"o2",s:"real",src:["Past exam · Elasticities","Examen real · Elasticidades"],
+q:["When the price of good X increases by 6%, the quantity demanded of X decreases by 10% and the quantity demanded of Y decreases by 2%. Which statement is correct?","Cuando el precio del bien X sube un 6%, la cantidad demandada de X baja un 10% y la de Y baja un 2%. ¿Qué afirmación es correcta?"],
+o:[["Demand for X is inelastic and X and Y are substitutes.","Demand for X is elastic and X and Y are complements.","Demand for X is elastic and X and Y are substitutes.","Demand for X is inelastic and X and Y are complements."],
+["La demanda de X es inelástica y X e Y son sustitutivos.","La demanda de X es elástica y X e Y son complementarios.","La demanda de X es elástica y X e Y son sustitutivos.","La demanda de X es inelástica y X e Y son complementarios."]],a:1,
+e:["Own price elasticity = −10/6 ≈ −1.67 → |ε| > 1, elastic. Y falls when the price of X rises → cross-price < 0 → complements.","Elasticidad precio = −10/6 ≈ −1,67 → |ε| > 1, elástica. Y baja cuando sube el precio de X → elasticidad cruzada < 0 → complementarios."]},
+{id:"o3",s:"real",src:["Past exam · Economies of scale","Examen real · Economías de escala"],
+q:["A firm has a cost function C(q) = 6q^(1/2). Which statement is correct?","Una empresa tiene la función de costes C(q) = 6q^(1/2). ¿Qué afirmación es correcta?"],
+o:[["Its technology exhibits economies of scale.","Its technology exhibits diseconomies of scale.","In a perfectly competitive market it produces 0 if the price is sufficiently low.","Increasing output is more costly when the firm already produces a lot than when it produces little."],
+["Su tecnología presenta economías de escala.","Su tecnología presenta deseconomías de escala.","En competencia perfecta produce 0 si el precio es suficientemente bajo.","Aumentar la producción es más caro cuando ya produce mucho que cuando produce poco."]],a:0,
+e:["AC = 6q^½ / q = 6/√q, which falls as q rises → economies of scale. MC = 3/√q also falls, so the last option is false.","CMe = 6q^½ / q = 6/√q, que baja al aumentar q → economías de escala. El CMg = 3/√q también baja, así que la última opción es falsa."]},
+{id:"o4",s:"real",src:["Past exam · Monopoly markup","Examen real · Margen del monopolio"],
+q:["A firm is a monopolist in two markets. Demand in market 1: Q1 = 60 − P. Demand in market 2: Q2 = 30 − 0.5P. In which market can it set a higher markup?","Una empresa es monopolista en dos mercados. Demanda en el mercado 1: Q1 = 60 − P. Demanda en el mercado 2: Q2 = 30 − 0,5P. ¿En qué mercado puede fijar un margen mayor?"],
+o:[["Market 1","Market 2","It's the same","We need the firm's cost functions to answer"],["En el mercado 1","En el mercado 2","Es el mismo","Necesitamos las funciones de costes para responder"]],a:2,
+e:["The inverse demands are P = 60 − Q and P = 60 − 2Q: at any price both have the same elasticity, ε = −P/(60 − P). With the same MC, the optimal price is (60 + MC)/2 in both → same markup (Lerner = −1/ε).","Las inversas son P = 60 − Q y P = 60 − 2Q: a cada precio las dos tienen la misma elasticidad, ε = −P/(60 − P). Con el mismo CMg, el precio óptimo es (60 + CMg)/2 en los dos → mismo margen (Lerner = −1/ε)."]},
+{id:"o5",s:"real",src:["Past exam · Price discrimination","Examen real · Discriminación de precios"],
+q:["A monopolist applies second-degree price discrimination (quantity discounts or packages) but cannot observe each consumer's type. Which statement is correct?","Un monopolista aplica discriminación de precios de segundo grado (descuentos por cantidad o paquetes) sin poder observar el tipo de cada consumidor. ¿Qué afirmación es correcta?"],
+o:[["It always gives every consumer the same price per unit.","The monopolist charges each consumer exactly their maximum willingness to pay, eliminating all CS.","Output is always the competitive quantity, so there is no DWL.","Consumers self-select among the pricing schemes; the monopolist may capture more surplus than with uniform pricing, although some CS may remain."],
+["Siempre da a todos los consumidores el mismo precio por unidad.","El monopolista cobra a cada consumidor exactamente su máxima disposición a pagar, eliminando todo el EC.","La cantidad siempre es la competitiva, así que no hay PIE.","Los consumidores se autoseleccionan entre las tarifas; el monopolista puede captar más excedente que con precio único, aunque puede quedar algo de EC."]],a:3,
+e:["In second-degree discrimination the consumer chooses the package (self-selection). Taking all CS is first-degree (perfect) discrimination.","En la de segundo grado el consumidor elige el paquete (autoselección). Quitar todo el EC es la de primer grado (discriminación perfecta)."]},
+{id:"o6",s:"real",src:["Past exam · Monopoly vs Cournot","Examen real · Monopolio vs Cournot"],
+q:["A market can be a monopoly or a Cournot oligopoly, with the same constant MC and the same demand. The government wants a per-unit subsidy that brings the price to the same target P in both cases. Which statement is correct?","Un mercado puede ser un monopolio o un oligopolio de Cournot, con el mismo CMg constante y la misma demanda. El gobierno quiere una subvención por unidad que lleve el precio al mismo objetivo P en los dos casos. ¿Qué afirmación es correcta?"],
+o:[["The required subsidy is the same in both cases.","The required subsidy is larger in the oligopoly, because more firms receive it.","A subsidy cannot reduce the price in a monopoly.","The required subsidy is larger in the monopoly, because the monopolist restricts output more and charges a higher initial price."],
+["La subvención necesaria es la misma en los dos casos.","La subvención necesaria es mayor en el oligopolio, porque la reciben más empresas.","Una subvención no puede bajar el precio en un monopolio.","La subvención necesaria es mayor en el monopolio, porque el monopolista restringe más la producción y parte de un precio más alto."]],a:3,
+e:["The monopoly starts from a higher price and restricts output more, so it needs a larger subsidy to reach the same target price.","El monopolio parte de un precio más alto y restringe más la cantidad, así que hace falta una subvención mayor para llegar al mismo precio objetivo."]},
+{id:"g1",s:"real",src:["Past exam · Preferences","Examen real · Preferencias"],
+q:["Which of the following properties best describes perfect substitutes?","¿Cuál de las siguientes propiedades describe mejor a los bienes sustitutivos perfectos?"],
+o:[["Indifference curves have a positive slope.","Indifference curves cross.","Indifference curves are straight lines.","Indifference curves are L-shaped."],
+["Las curvas de indiferencia tienen pendiente positiva.","Las curvas de indiferencia se cruzan.","Las curvas de indiferencia son líneas rectas.","Las curvas de indiferencia tienen forma de L."]],a:2,
+e:["Perfect substitutes (u = ax + by) → constant MRS → straight, downward-sloping indifference curves. The L shape is perfect complements.","Sustitutivos perfectos (u = ax + by) → RMS constante → curvas de indiferencia rectas con pendiente negativa. La forma de L es de complementarios perfectos."]},
+{id:"g2",s:"real",src:["Past exam · Giffen good","Examen real · Bien Giffen"],
+q:["A Giffen good is one that:","Un bien Giffen es aquel que:"],
+o:[["Is inferior and also a substitute.","Violates the law of demand because of increasing marginal utility.","Has a negative income effect that outweighs the substitution effect.","Always has a constant price elasticity."],
+["Es inferior y también un sustitutivo.","Viola la ley de la demanda debido a una utilidad marginal creciente.","Tiene un efecto renta negativo que supera al efecto sustitución.","Siempre tiene una elasticidad precio constante."]],a:2,
+e:["A Giffen good is an extreme inferior good: when its price rises, the income effect (which goes the other way) outweighs the substitution effect, so quantity demanded rises.","Un bien Giffen es un bien inferior extremo: al subir su precio, el efecto renta (que va en sentido contrario) supera al efecto sustitución, y la cantidad demandada sube."]},
+{id:"g3",s:"real",src:["Past exam · MRTS","Examen real · RMST"],
+q:["Which statement about the marginal rate of technical substitution (MRTS) is true?","¿Cuál de las siguientes afirmaciones sobre la relación marginal de sustitución técnica (RMST) es verdadera?"],
+o:[["It equals the slope of the budget line.","It increases as more of one input is used.","It equals the ratio of the marginal products.","It is constant for every type of production technology."],
+["Es igual a la pendiente de la recta presupuestaria.","Aumenta al usar más de un factor.","Es igual al cociente de los productos marginales.","Es constante para todo tipo de tecnología de producción."]],a:2,
+e:["MRTS = MPL/MPK, the slope of the isoquant. It usually falls as more of one input is used, and it is only constant with perfect substitutes.","RMST = PMgL/PMgK, la pendiente de la isocuanta. Normalmente baja al usar más de un factor, y solo es constante con sustitutivos perfectos."]},
+{id:"g4",s:"real",src:["Past exam · Isocost","Examen real · Isocoste"],
+q:["The cost of one unit of capital is r = 20 € per day. An isocost line (L on the horizontal axis) cuts the K-axis at 30 and the L-axis at 20. What is the price of labor w per day?","El coste de una unidad de capital es r = 20 € por día. Una isocoste (L en el eje horizontal) corta el eje K en 30 y el eje L en 20. ¿Cuál es el precio del trabajo w por día?"],
+o:[["2 €","15 €","30 €","We need more information"],["2 €","15 €","30 €","Necesitamos más información"]],a:2,
+e:["Total cost = r·30 = 600. L-intercept: C/w = 20 → w = 600/20 = 30 €.","Coste total = r·30 = 600. Corte con L: C/w = 20 → w = 600/20 = 30 €."]},
+{id:"g5",s:"real",src:["Past exam · Economies of scale","Examen real · Economías de escala"],
+q:["If a firm's long-run cost function is C(q) = q², the firm is experiencing:","Si la función de costes de largo plazo de una empresa es C(q) = q², la empresa está experimentando:"],
+o:[["Constant returns to scale.","Economies of scale.","Diseconomies of scale.","None of the above."],["Rendimientos constantes a escala.","Economías de escala.","Deseconomías de escala.","Ninguna de las anteriores."]],a:2,
+e:["AC = q²/q = q, which rises with q → diseconomies of scale.","CMe = q²/q = q, que sube al aumentar q → deseconomías de escala."]},
+{id:"g6",s:"real",src:["Past exam · Firm supply","Examen real · Oferta de la empresa"],
+q:["In a perfectly competitive market, the firm's short-run supply curve corresponds to:","En un mercado de competencia perfecta, la curva de oferta de la empresa en el corto plazo corresponde a:"],
+o:[["The part of the average cost curve above marginal cost.","The part of the marginal cost curve above average variable cost.","The whole marginal cost curve.","The price that maximizes producer surplus."],
+["La parte de la curva de coste medio que está por encima del coste marginal.","La parte de la curva de coste marginal que está por encima del coste variable medio.","Toda la curva de coste marginal.","El precio que maximiza el excedente del productor."]],a:1,
+e:["It produces where P = MC, but only if P ≥ min AVC → supply = MC above AVC.","Produce donde P = CMg, pero solo si P ≥ mín CVMe → oferta = CMg por encima del CVMe."]},
+{id:"g7",s:"real",src:["Past exam · Monopoly","Examen real · Monopolio"],
+q:["When a monopolist maximizes profits:","Cuando un monopolista maximiza beneficios:"],
+o:[["Price equals marginal cost.","Demand equals marginal cost.","Price equals marginal revenue.","None of the above."],["El precio es igual al coste marginal.","La demanda es igual al coste marginal.","El precio es igual al ingreso marginal.","Ninguna de las anteriores."]],a:3,
+e:["The monopolist sets MR = MC, and no option says that. P = MC is the perfect competition rule.","El monopolista iguala IMg = CMg, y ninguna opción lo dice. P = CMg es la regla de competencia perfecta."]},
+{id:"g8",s:"real",src:["Past exam · Monopoly","Examen real · Monopolio"],
+q:["In a market with a single seller, changes in demand:","En un mercado con un solo vendedor, los cambios en la demanda:"],
+o:[["Always change the equilibrium quantity.","Always change the equilibrium price.","Always change both price and equilibrium quantity.","None of the above."],["Siempre provocan cambios en la cantidad de equilibrio.","Siempre provocan cambios en el precio de equilibrio.","Siempre provocan cambios tanto en precio como en cantidad de equilibrio.","Ninguna de las anteriores."]],a:3,
+e:["A monopoly has no supply curve: a demand change can move only the price, only the quantity or both, depending on how MR changes. No 'always' is true.","El monopolio no tiene curva de oferta: un cambio de demanda puede mover solo el precio, solo la cantidad o los dos, según cómo cambie el IMg. Ningún 'siempre' es cierto."]},
+{id:"v1",s:"real",src:["Past exam · Utility maximization","Examen real · Maximización de utilidad"],
+q:["Bruno's utility function is u(x, y) = x²·y. The prices of x and y are equal. Which statement is correct?","La función de utilidad de Bruno es u(x, y) = x²·y. Los precios de x e y son iguales. ¿Qué afirmación es correcta?"],
+o:[["(5, 6) can be Bruno's optimal choice for some income I.","Bruno always buys the same amount of x and y, since they have the same price.","(6, 3) can be Bruno's optimal bundle for some income I.","x and y are complementary goods."],
+["(5, 6) puede ser la elección óptima de Bruno para alguna renta I.","Bruno siempre compra la misma cantidad de x e y, ya que tienen el mismo precio.","(6, 3) puede ser la cesta óptima de Bruno para alguna renta I.","x e y son bienes complementarios."]],a:2,
+e:["MRS = MUx/MUy = 2xy/x² = 2y/x. Optimum: 2y/x = px/py = 1 → x = 2y. (6,3) satisfies it, (5,6) does not.","RMS = UMgx/UMgy = 2xy/x² = 2y/x. Óptimo: 2y/x = px/py = 1 → x = 2y. (6,3) lo cumple, (5,6) no."]},
+{id:"v2",s:"real",src:["Past exam · MRTS","Examen real · RMST"],
+q:["A firm optimally produces a target quantity with MRTS = 0.5. One machine breaks down and cannot be replaced, so the firm must hire more workers. How many workers must it hire to keep the same output?","Una empresa produce de forma óptima una cantidad objetivo con RMST = 0,5. Se le estropea una máquina que no puede reemplazar, así que debe contratar más trabajadores. ¿Cuántos necesita para mantener la producción?"],
+o:[["1","5","2","Not enough information."],["1","5","2","La información es insuficiente."]],a:2,
+e:["MRTS = MPL/MPK = 1/2 → one machine produces as much as 2 workers (if MPL = 1, MPK = 2). It must hire 2.","RMST = PMgL/PMgK = 1/2 → una máquina produce lo mismo que 2 trabajadores (si PMgL = 1, PMgK = 2). Hay que contratar 2."]},
+{id:"v3",s:"real",src:["Past exam · Cost minimization","Examen real · Minimización de costes"],
+q:["A firm has the production function F(L, K) = 5K + L. The price of capital is 10. For which wage would the firm use only labor?","Una empresa tiene la función de producción F(L, K) = 5K + L. El precio del capital es 10. ¿Con qué salario usaría únicamente trabajo?"],
+o:[["1","5","45","50"],["1","5","45","50"]],a:0,
+e:["Perfect substitutes → corner solution. Only L if MPL/w > MPK/r: 1/w > 5/10 → w < 2. Only 1 works.","Sustitutivos perfectos → solución de esquina. Solo L si PMgL/w > PMgK/r: 1/w > 5/10 → w < 2. Solo 1 lo cumple."]},
+{id:"v4",s:"real",src:["Past exam · Utility maximization","Examen real · Maximización de utilidad"],
+q:["Pedro consumes x and y. At the bundle (5, 3) his MRS (in absolute value) is 4. Prices are px = 2 and py = 1, and the bundle is within his budget. To maximize utility, Pedro should:","Pedro consume x e y. En la cesta (5, 3) su RMS (en valor absoluto) es 4. Los precios son px = 2 y py = 1, y la cesta está dentro de su presupuesto. Para maximizar su utilidad, Pedro debería:"],
+o:[["Keep the bundle (5, 3), since it is within the budget.","Consume more x and less y.","Consume more y and less x.","It cannot be determined without knowing his income."],
+["Mantener la cesta (5, 3), ya que está dentro del presupuesto.","Consumir más x y menos y.","Consumir más y y menos x.","No se puede saber sin conocer su renta."]],a:1,
+e:["MRS = 4 > px/py = 2: Pedro values x more than its market cost → more x and less y.","RMS = 4 > px/py = 2: Pedro valora la x más de lo que cuesta en el mercado → más x y menos y."]},
+{id:"v5",s:"real",src:["Past exam · Elasticities","Examen real · Elasticidades"],
+q:["When the price of good X increases by 6%, the quantity demanded of X decreases by 12% and the quantity demanded of Y increases by 3%. Which statement is correct?","Cuando el precio del bien X sube un 6%, la cantidad demandada de X baja un 12% y la de Y sube un 3%. ¿Qué afirmación es correcta?"],
+o:[["Demand for X is inelastic and X and Y are substitutes.","Demand for X is elastic and X and Y are complements.","Demand for X is elastic and X and Y are substitutes.","Demand for X is inelastic and X and Y are complements."],
+["La demanda de X es inelástica y X e Y son sustitutivos.","La demanda de X es elástica y X e Y son complementarios.","La demanda de X es elástica y X e Y son sustitutivos.","La demanda de X es inelástica y X e Y son complementarios."]],a:2,
+e:["Own price elasticity = −12/6 = −2 → elastic. Y rises when the price of X rises → cross-price > 0 → substitutes.","Elasticidad precio = −12/6 = −2 → elástica. Y sube cuando sube el precio de X → elasticidad cruzada > 0 → sustitutivos."]}
+];
+
+/* TEMAS 1–3 y 4–6 — [EN, ES] */
+const Q_TOPICS=[
+{id:"a1",s:"t13",src:["T1 · Budget constraint","T1 · Restricción presupuestaria"],
+q:["Income doubles while both prices stay the same. What happens to the budget line?","La renta se duplica y los dos precios no cambian. ¿Qué le pasa a la recta presupuestaria?"],
+o:[["It rotates around the y-intercept.","It shifts outward in parallel; the slope does not change.","It becomes steeper.","It does not change."],["Gira sobre el corte con el eje y.","Se desplaza en paralelo hacia fuera; la pendiente no cambia.","Se vuelve más inclinada.","No cambia."]],a:1,
+e:["Both intercepts (I/px and I/py) double and the slope (−px/py) does not change → parallel outward shift.","Los dos cortes (I/px e I/py) se duplican y la pendiente (−px/py) no cambia → desplazamiento paralelo hacia fuera."]},
+{id:"a2",s:"t13",src:["T1 · Budget constraint","T1 · Restricción presupuestaria"],
+q:["With x on the horizontal axis, the price of x increases while py and I stay constant. The budget line:","Con x en el eje horizontal, sube el precio de x y py e I no cambian. La recta presupuestaria:"],
+o:[["shifts inward in parallel.","becomes steeper; the y-intercept does not change.","becomes flatter; the x-intercept does not change.","becomes steeper; the x-intercept does not change."],["se desplaza en paralelo hacia dentro.","se vuelve más inclinada; el corte con el eje y no cambia.","se vuelve más plana; el corte con el eje x no cambia.","se vuelve más inclinada; el corte con el eje x no cambia."]],a:1,
+e:["The y-intercept (I/py) stays and the x-intercept (I/px) falls → the line pivots on the y-axis and gets steeper (slope = −px/py).","El corte con y (I/py) no cambia y el corte con x (I/px) baja → la recta gira sobre el eje y y queda más inclinada (pendiente = −px/py)."]},
+{id:"a3",s:"t13",src:["T1 · MRS","T1 · RMS"],
+q:["An MRS of 4 (in absolute value) means that the consumer...","Una RMS de 4 (en valor absoluto) significa que el consumidor..."],
+o:[["buys 4 units of y for every unit of x.","is willing to give up 4 units of y to get 1 more unit of x, keeping utility constant.","is willing to give up 4 units of x to get 1 more unit of y.","has a utility 4 times higher with x than with y."],["compra 4 unidades de y por cada unidad de x.","está dispuesto a renunciar a 4 unidades de y por 1 unidad más de x, manteniendo la utilidad constante.","está dispuesto a renunciar a 4 unidades de x por 1 unidad más de y.","obtiene 4 veces más utilidad con x que con y."]],a:1,
+e:["MRS = MUx/MUy = units of y the consumer is willing to give up for 1 more unit of x, keeping utility constant.","RMS = UMgx/UMgy = unidades de y a las que el consumidor está dispuesto a renunciar por 1 unidad más de x, sin cambiar de utilidad."]},
+{id:"a4",s:"t13",src:["T1 · Preferences","T1 · Preferencias"],
+q:["Why can two indifference curves of the same consumer never cross?","¿Por qué dos curvas de indiferencia de un mismo consumidor nunca se pueden cortar?"],
+o:[["Because prices are positive.","Because it would contradict transitivity and 'more is better'.","Because the MRS is always constant.","Because income is limited."],["Porque los precios son positivos.","Porque contradiría la transitividad y que 'más es mejor'.","Porque la RMS siempre es constante.","Porque la renta es limitada."]],a:1,
+e:["If they crossed, the same point would have two different utility levels, which contradicts transitivity and monotonicity (more is better).","Si se cortaran, un mismo punto tendría dos niveles de utilidad distintos, lo que contradice la transitividad y la monotonicidad (más es mejor)."]},
+{id:"a5",s:"t13",src:["T1 · Perfect substitutes","T1 · Sustitutivos perfectos"],
+q:["u(x, y) = 2x + y, px = 3, py = 1, I = 30. What is the optimal bundle?","u(x, y) = 2x + y, px = 3, py = 1, I = 30. ¿Cuál es la cesta óptima?"],
+o:[["(10, 0)","(0, 30)","(5, 15)","(6, 12)"],["(10, 0)","(0, 30)","(5, 15)","(6, 12)"]],a:1,
+e:["Perfect substitutes → corner. MUx/px = 2/3 < MUy/py = 1/1 → only y: y = 30/1 = 30.","Sustitutivos perfectos → esquina. UMgx/px = 2/3 < UMgy/py = 1/1 → solo y: y = 30/1 = 30."]},
+{id:"a6",s:"t13",src:["T1 · Perfect complements","T1 · Complementarios perfectos"],
+q:["u(x, y) = min{x, 2y}. At the optimal bundle:","u(x, y) = min{x, 2y}. En la cesta óptima:"],
+o:[["MRS = px/py","x = 2y","y = 2x","She buys only the cheaper good."],["RMS = px/py","x = 2y","y = 2x","Compra solo el bien más barato."]],a:1,
+e:["Perfect complements → the optimum is at the corner, where both terms of the min are equal: x = 2y. The tangency condition is not used here.","Complementarios perfectos → el óptimo está en el vértice, donde los dos términos del min son iguales: x = 2y. Aquí no se usa la tangencia."]},
+{id:"a7",s:"t13",src:["T1 · Cobb-Douglas","T1 · Cobb-Douglas"],
+q:["u(x, y) = x^0.3 · y^0.7. What share of income does the consumer spend on x?","u(x, y) = x^0,3 · y^0,7. ¿Qué parte de su renta gasta el consumidor en x?"],
+o:[["70%","50%","30%","It depends on prices."],["70%","50%","30%","Depende de los precios."]],a:2,
+e:["Cobb-Douglas x^a y^b → spending on x = a/(a+b) of income = 0.3/1 = 30%, whatever the prices.","Cobb-Douglas x^a y^b → gasto en x = a/(a+b) de la renta = 0,3/1 = 30%, sean cuales sean los precios."]},
+{id:"a8",s:"t13",src:["T1 · Utility maximization","T1 · Maximización de utilidad"],
+q:["u(x, y) = x·y, I = 100, px = 2, py = 5. What is the optimal bundle?","u(x, y) = x·y, I = 100, px = 2, py = 5. ¿Cuál es la cesta óptima?"],
+o:[["(25, 10)","(10, 25)","(50, 20)","(20, 12)"],["(25, 10)","(10, 25)","(50, 20)","(20, 12)"]],a:0,
+e:["MRS = y/x = px/py = 2/5 → 5y = 2x. Half of income on each good: x = 50/2 = 25, y = 50/5 = 10.","RMS = y/x = px/py = 2/5 → 5y = 2x. Gasta la mitad en cada bien: x = 50/2 = 25, y = 50/5 = 10."]},
+{id:"a9",s:"t13",src:["T1 · MRS","T1 · RMS"],
+q:["u(x, y) = x·y. What is the MRS at the bundle (4, 2)?","u(x, y) = x·y. ¿Cuál es la RMS en la cesta (4, 2)?"],
+o:[["2","0.5","8","4"],["2","0,5","8","4"]],a:1,
+e:["MUx = y, MUy = x → MRS = y/x = 2/4 = 0.5.","UMgx = y, UMgy = x → RMS = y/x = 2/4 = 0,5."]},
+{id:"a10",s:"t13",src:["T1 · Equimarginal principle","T1 · Principio equimarginal"],
+q:["At the current bundle, MUx/px > MUy/py. To increase utility, the consumer should:","En la cesta actual, UMgx/px > UMgy/py. Para aumentar su utilidad, el consumidor debería:"],
+o:[["buy more y and less x.","buy more x and less y.","keep the bundle.","buy less of both."],["comprar más y y menos x.","comprar más x y menos y.","mantener la cesta.","comprar menos de los dos."]],a:1,
+e:["The last euro spent on x yields more utility than on y → move money from y to x until MUx/px = MUy/py.","El último euro gastado en x da más utilidad que en y → pasar dinero de y a x hasta que UMgx/px = UMgy/py."]},
+{id:"a11",s:"t13",src:["T1 · Optimum","T1 · Óptimo"],
+q:["At an interior optimum, which two conditions must hold?","En un óptimo interior, ¿qué dos condiciones deben cumplirse?"],
+o:[["MRS = 1 and px = py","MRS = px/py and the budget constraint holds with equality","MUx = MUy and I = 0","MRS = py/px and all income is saved"],["RMS = 1 y px = py","RMS = px/py y la restricción presupuestaria se cumple con igualdad","UMgx = UMgy e I = 0","RMS = py/px y se ahorra toda la renta"]],a:1,
+e:["Tangency (MRS = px/py) + budget constraint (px·x + py·y = I). Always both.","Tangencia (RMS = px/py) + restricción presupuestaria (px·x + py·y = I). Siempre las dos."]},
+{id:"a12",s:"t13",src:["T2 · Income elasticity","T2 · Elasticidad renta"],
+q:["The income elasticity of a good is 1.8. The good is:","La elasticidad renta de un bien es 1,8. El bien es:"],
+o:[["inferior","a necessity","a luxury","a Giffen good"],["inferior","de primera necesidad","de lujo","un bien Giffen"]],a:2,
+e:["ε_I > 1 → luxury: demand grows faster than income and its budget share rises.","ε_I > 1 → bien de lujo: la demanda crece más que la renta y su peso en el gasto aumenta."]},
+{id:"a13",s:"t13",src:["T2 · Income elasticity","T2 · Elasticidad renta"],
+q:["The income elasticity of a good is −0.4. The good is:","La elasticidad renta de un bien es −0,4. El bien es:"],
+o:[["normal","inferior","a luxury","a substitute"],["normal","inferior","de lujo","un sustitutivo"]],a:1,
+e:["ε_I < 0 → inferior good: when income rises, less is bought.","ε_I < 0 → bien inferior: si sube la renta, se compra menos."]},
+{id:"a14",s:"t13",src:["T2 · Price elasticity","T2 · Elasticidad precio"],
+q:["The price elasticity of demand is −2. The price rises 5%. What happens?","La elasticidad precio de la demanda es −2. El precio sube un 5%. ¿Qué ocurre?"],
+o:[["Quantity falls 2.5% and expenditure rises.","Quantity falls 10% and expenditure falls.","Quantity falls 10% and expenditure rises.","Quantity falls 5% and expenditure stays the same."],["La cantidad baja un 2,5% y el gasto sube.","La cantidad baja un 10% y el gasto baja.","La cantidad baja un 10% y el gasto sube.","La cantidad baja un 5% y el gasto no cambia."]],a:1,
+e:["%ΔQ = −2 × 5% = −10%. Elastic demand (|ε| > 1) → quantity falls more than the price rises → spending falls.","%ΔQ = −2 × 5% = −10%. Demanda elástica (|ε| > 1) → la cantidad cae más de lo que sube el precio → el gasto baja."]},
+{id:"a15",s:"t13",src:["T2 · Cross-price elasticity","T2 · Elasticidad cruzada"],
+q:["The cross-price elasticity of x with respect to py is −0.6. Then x and y are:","La elasticidad cruzada de x respecto a py es −0,6. Entonces x e y son:"],
+o:[["substitutes","complements","independent","inferior goods"],["sustitutivos","complementarios","independientes","bienes inferiores"]],a:1,
+e:["Cross-price < 0: when py rises, less x is bought → complements.","Elasticidad cruzada < 0: si sube py, se compra menos x → complementarios."]},
+{id:"a16",s:"t13",src:["T2 · Price elasticity","T2 · Elasticidad precio"],
+q:["The demand for x is x = 60/px. If px rises, total expenditure on x:","La demanda de x es x = 60/px. Si sube px, el gasto total en x:"],
+o:[["rises","falls","stays the same","we need the income to know"],["sube","baja","no cambia","hace falta la renta para saberlo"]],a:2,
+e:["Spending = px·x = 60, always. Price elasticity = −1 (unit elastic) → spending does not change.","Gasto = px·x = 60, siempre. Elasticidad precio = −1 (unitaria) → el gasto no cambia."]},
+{id:"a17",s:"t13",src:["T2 · Linear demand","T2 · Demanda lineal"],
+q:["Demand is Q = 100 − 2P. At P = 40, demand is:","La demanda es Q = 100 − 2P. En P = 40, la demanda es:"],
+o:[["inelastic (ε = −0.25)","unit elastic","elastic (ε = −4)","perfectly inelastic"],["inelástica (ε = −0,25)","de elasticidad unitaria","elástica (ε = −4)","perfectamente inelástica"]],a:2,
+e:["Q = 20. ε = (dQ/dP)·(P/Q) = −2·(40/20) = −4 → |ε| > 1, elastic.","Q = 20. ε = (dQ/dP)·(P/Q) = −2·(40/20) = −4 → |ε| > 1, elástica."]},
+{id:"a18",s:"t13",src:["T2 · Engel curve","T2 · Curva de Engel"],
+q:["For an inferior good, the Engel curve is:","Para un bien inferior, la curva de Engel es:"],
+o:[["upward-sloping","downward-sloping","horizontal","vertical"],["creciente","decreciente","horizontal","vertical"]],a:1,
+e:["The Engel curve relates income and quantity. Inferior good → more income, less quantity → negative slope.","La curva de Engel relaciona renta y cantidad. Bien inferior → más renta, menos cantidad → pendiente negativa."]},
+{id:"a19",s:"t13",src:["T2 · Elasticity formula","T2 · Fórmula de la elasticidad"],
+q:["How is the income elasticity of demand for x calculated?","¿Cómo se calcula la elasticidad renta de la demanda de x?"],
+o:[["(∂x/∂I)·(x/I)","(∂x/∂I)·(I/x)","(∂I/∂x)·(I/x)","(∂x/∂px)·(px/x)"],["(∂x/∂I)·(x/I)","(∂x/∂I)·(I/x)","(∂I/∂x)·(I/x)","(∂x/∂px)·(px/x)"]],a:1,
+e:["ε = (derivative of quantity with respect to the variable)·(variable/quantity) → (∂x/∂I)·(I/x). The one with px is the price elasticity.","ε = (derivada de la cantidad respecto a la variable)·(variable/cantidad) → (∂x/∂I)·(I/x). La que deriva respecto a px es la elasticidad precio."]},
+{id:"a20",s:"t13",src:["T3 · Diminishing returns","T3 · Rendimientos decrecientes"],
+q:["Diminishing marginal returns to labor means that, with capital fixed...","Rendimientos marginales decrecientes del trabajo significa que, con el capital fijo..."],
+o:[["total output falls when more workers are hired.","each additional worker adds less output than the previous one.","the average product is constant.","costs fall as output rises."],["la producción total baja al contratar más trabajadores.","cada trabajador adicional añade menos producción que el anterior.","el producto medio es constante.","los costes bajan al aumentar la producción."]],a:1,
+e:["MPL falls as workers are added. Total output keeps rising, just by less each time.","El PMgL baja al añadir trabajadores. La producción total sigue subiendo, solo que cada vez menos."]},
+{id:"a21",s:"t13",src:["T3 · MP and AP","T3 · PMg y PMe"],
+q:["If MPL > APL, then when the firm hires one more worker, APL:","Si PMgL > PMeL, cuando la empresa contrata un trabajador más, el PMeL:"],
+o:[["rises","falls","stays the same","becomes zero"],["sube","baja","no cambia","pasa a ser cero"]],a:0,
+e:["If the extra worker produces more than the average, the average rises (like your average grade after an exam above it).","Si el trabajador extra produce más que la media, la media sube (como tu nota media tras un examen por encima de ella)."]},
+{id:"a22",s:"t13",src:["T3 · Returns to scale","T3 · Rendimientos a escala"],
+q:["q = 4·L^0.5·K^0.5 exhibits:","q = 4·L^0,5·K^0,5 presenta:"],
+o:[["increasing returns to scale","decreasing returns to scale","constant returns to scale","diminishing marginal returns only"],["rendimientos crecientes a escala","rendimientos decrecientes a escala","rendimientos constantes a escala","solo rendimientos marginales decrecientes"]],a:2,
+e:["Sum of exponents = 0.5 + 0.5 = 1 → constant returns to scale. The 4 does not matter.","Suma de exponentes = 0,5 + 0,5 = 1 → rendimientos constantes a escala. El 4 no influye."]},
+{id:"a23",s:"t13",src:["T3 · Returns to scale","T3 · Rendimientos a escala"],
+q:["q = K^0.5·L^0.3 exhibits:","q = K^0,5·L^0,3 presenta:"],
+o:[["increasing returns to scale","decreasing returns to scale","constant returns to scale","it depends on prices"],["rendimientos crecientes a escala","rendimientos decrecientes a escala","rendimientos constantes a escala","depende de los precios"]],a:1,
+e:["Sum of exponents = 0.8 < 1 → decreasing returns to scale: doubling inputs less than doubles output.","Suma de exponentes = 0,8 < 1 → rendimientos decrecientes a escala: al doblar los factores, la producción crece menos del doble."]},
+{id:"a24",s:"t13",src:["T3 · MRTS","T3 · RMST"],
+q:["q = K·L. What is the MRTS at L = 2, K = 8?","q = K·L. ¿Cuál es la RMST en L = 2, K = 8?"],
+o:[["0.25","4","16","2"],["0,25","4","16","2"]],a:1,
+e:["MPL = K, MPK = L → MRTS = MPL/MPK = K/L = 8/2 = 4.","PMgL = K, PMgK = L → RMST = PMgL/PMgK = K/L = 8/2 = 4."]},
+{id:"a25",s:"t13",src:["T3 · Cost minimization","T3 · Minimización de costes"],
+q:["At the current input combination, MPL/w = 2 and MPK/r = 1. To minimize costs, the firm should:","En la combinación actual de factores, PMgL/w = 2 y PMgK/r = 1. Para minimizar costes, la empresa debería:"],
+o:[["use more capital and less labor.","use more labor and less capital.","keep the combination.","reduce both inputs."],["usar más capital y menos trabajo.","usar más trabajo y menos capital.","mantener la combinación.","reducir los dos factores."]],a:1,
+e:["The last euro on labor produces twice as much as on capital → more L and less K, until MPL/w = MPK/r.","El último euro en trabajo produce el doble que en capital → más L y menos K, hasta que PMgL/w = PMgK/r."]},
+{id:"a26",s:"t13",src:["T3 · Isocost","T3 · Isocoste"],
+q:["w = 10, r = 20, cost C = 400. With L on the x-axis, the isocost line:","w = 10, r = 20, coste C = 400. Con L en el eje x, la isocoste:"],
+o:[["cuts the L-axis at 20 and the K-axis at 40.","cuts the L-axis at 40 and the K-axis at 20, with slope −0.5.","cuts both axes at 40.","has slope −2."],["corta el eje L en 20 y el eje K en 40.","corta el eje L en 40 y el eje K en 20, con pendiente −0,5.","corta los dos ejes en 40.","tiene pendiente −2."]],a:1,
+e:["L-intercept = C/w = 40, K-intercept = C/r = 20, slope = −w/r = −10/20 = −0.5.","Corte L = C/w = 40, corte K = C/r = 20, pendiente = −w/r = −10/20 = −0,5."]},
+{id:"a27",s:"t13",src:["T3 · Short-run costs","T3 · Costes a corto plazo"],
+q:["A short-run cost function is C(q) = 500 + 3q². Which is correct?","Una función de costes a corto plazo es C(q) = 500 + 3q². ¿Qué es correcto?"],
+o:[["FC = 500 and MC = 6q","FC = 0 and MC = 6q","FC = 500 and MC = 3q","FC = 3 and MC = 500"],["CF = 500 y CMg = 6q","CF = 0 y CMg = 6q","CF = 500 y CMg = 3q","CF = 3 y CMg = 500"]],a:0,
+e:["FC = the term that does not depend on q = 500. MC = C′(q) = 6q. The FC never affects MC.","CF = el término que no depende de q = 500. CMg = C′(q) = 6q. El CF nunca afecta al CMg."]},
+{id:"a28",s:"t13",src:["T3 · Cost curves","T3 · Curvas de costes"],
+q:["The marginal cost curve crosses the average cost curve...","La curva de coste marginal corta a la de coste medio..."],
+o:[["at the maximum of AC","at the minimum of AC","only where q = 0","never"],["en el máximo del CMe","en el mínimo del CMe","solo en q = 0","nunca"]],a:1,
+e:["While MC < AC, AC falls; when MC > AC, it rises. They cross at the minimum of AC (and of AVC).","Mientras CMg < CMe, el CMe baja; cuando CMg > CMe, sube. Se cortan en el mínimo del CMe (y del CVMe)."]},
+{id:"a29",s:"t13",src:["T3 · Short vs long run","T3 · Corto vs largo plazo"],
+q:["Which statement about the long run is correct?","¿Qué afirmación sobre el largo plazo es correcta?"],
+o:[["Capital is fixed and labor is variable.","All inputs are variable, so there are no fixed costs.","Fixed costs are larger than in the short run.","The firm cannot change its output."],["El capital es fijo y el trabajo variable.","Todos los factores son variables, así que no hay costes fijos.","Los costes fijos son mayores que en el corto plazo.","La empresa no puede cambiar su producción."]],a:1,
+e:["In the long run all inputs can be adjusted, so there are no fixed costs.","En el largo plazo se pueden ajustar todos los factores, así que no hay costes fijos."]},
+{id:"a30",s:"t13",src:["T3 · Perfect substitutes","T3 · Sustitutivos perfectos"],
+q:["q = 2L + K, w = 10, r = 6. To minimize costs the firm uses:","q = 2L + K, w = 10, r = 6. Para minimizar costes la empresa usa:"],
+o:[["only labor","only capital","equal amounts of both","2 workers per unit of capital"],["solo trabajo","solo capital","la misma cantidad de los dos","2 trabajadores por unidad de capital"]],a:0,
+e:["Perfect substitutes → corner. MPL/w = 2/10 = 0.2 > MPK/r = 1/6 ≈ 0.17 → only labor.","Sustitutivos perfectos → esquina. PMgL/w = 2/10 = 0,2 > PMgK/r = 1/6 ≈ 0,17 → solo trabajo."]},
+
+{id:"c1",s:"t46",src:["T4 · Perfect competition","T4 · Competencia perfecta"],
+q:["In perfect competition, a firm's marginal revenue is:","En competencia perfecta, el ingreso marginal de una empresa es:"],
+o:[["lower than the price","equal to the price","higher than the price","zero"],["menor que el precio","igual al precio","mayor que el precio","cero"]],a:1,
+e:["The firm is a price taker: each extra unit sells at the same P → MR = P.","La empresa es precio-aceptante: cada unidad extra se vende al mismo P → IMg = P."]},
+{id:"c2",s:"t46",src:["T4 · Profit maximization","T4 · Maximización del beneficio"],
+q:["A perfectly competitive firm maximizes profit by producing where:","Una empresa en competencia perfecta maximiza beneficios produciendo donde:"],
+o:[["P = AC","P = MC","MR = 0","AC is minimized, always"],["P = CMe","P = CMg","IMg = 0","el CMe es mínimo, siempre"]],a:1,
+e:["General rule MR = MC, and in competition MR = P → P = MC.","Regla general IMg = CMg, y en competencia IMg = P → P = CMg."]},
+{id:"c3",s:"t46",src:["T4 · Shutdown","T4 · Cierre"],
+q:["In the short run, a competitive firm shuts down if:","En el corto plazo, una empresa competitiva cierra si:"],
+o:[["P < min AC","P < min AVC","profit is negative","P < MC"],["P < mín CMe","P < mín CVMe","el beneficio es negativo","P < CMg"]],a:1,
+e:["If P does not even cover average variable cost, every unit increases the loss → shut down. With P between min AVC and min AC it keeps producing at a loss.","Si P no cubre ni el coste variable medio, cada unidad aumenta la pérdida → cierra. Con P entre mín CVMe y mín CMe sigue produciendo con pérdidas."]},
+{id:"c4",s:"t46",src:["T4 · Firm supply","T4 · Oferta de la empresa"],
+q:["C(q) = q² + 2q + 50. What is the firm's short-run supply?","C(q) = q² + 2q + 50. ¿Cuál es la oferta de la empresa a corto plazo?"],
+o:[["q = (P − 2)/2 for P ≥ 2, and q = 0 otherwise","q = P/2 for any P","q = (P − 2)/2 for P ≥ 50","q = 2P − 2"],["q = (P − 2)/2 si P ≥ 2, y q = 0 en otro caso","q = P/2 para cualquier P","q = (P − 2)/2 si P ≥ 50","q = 2P − 2"]],a:0,
+e:["MC = 2q + 2 = P → q = (P − 2)/2. AVC = q + 2 → min AVC = 2: below P = 2, q = 0.","CMg = 2q + 2 = P → q = (P − 2)/2. CVMe = q + 2 → mín CVMe = 2: por debajo de P = 2, q = 0."]},
+{id:"c5",s:"t46",src:["T4 · Short-run loss","T4 · Pérdidas a corto plazo"],
+q:["Same firm, C(q) = q² + 2q + 50, and P = 12. Which is correct?","Misma empresa, C(q) = q² + 2q + 50, y P = 12. ¿Qué es correcto?"],
+o:[["q = 5, profit = −25, and it should shut down.","q = 5, profit = −25, and it should keep producing.","q = 6, profit = 0.","q = 5, profit = 25."],["q = 5, beneficio = −25, y debería cerrar.","q = 5, beneficio = −25, y debería seguir produciendo.","q = 6, beneficio = 0.","q = 5, beneficio = 25."]],a:1,
+e:["q = (12 − 2)/2 = 5. π = 60 − (25 + 10 + 50) = −25. Keep producing: P = 12 > min AVC = 2, and it loses 25 < FC = 50.","q = (12 − 2)/2 = 5. π = 60 − (25 + 10 + 50) = −25. Sigue produciendo: P = 12 > mín CVMe = 2, y pierde 25 < CF = 50."]},
+{id:"c6",s:"t46",src:["T4 · Long run","T4 · Largo plazo"],
+q:["In the long-run equilibrium of a perfectly competitive market:","En el equilibrio de largo plazo de un mercado de competencia perfecta:"],
+o:[["firms earn positive profits","P = min AC and profit = 0","P = min AVC","P > MC"],["las empresas tienen beneficios positivos","P = mín CMe y beneficio = 0","P = mín CVMe","P > CMg"]],a:1,
+e:["Profits attract entry and losses cause exit, until profit = 0 → P = min AC.","Con beneficios entran empresas y con pérdidas salen, hasta que el beneficio = 0 → P = mín CMe."]},
+{id:"c7",s:"t46",src:["T4 · Entry","T4 · Entrada"],
+q:["Firms in a competitive market are making positive profits. In the long run:","Las empresas de un mercado competitivo tienen beneficios positivos. A largo plazo:"],
+o:[["firms exit and the price rises","firms enter, market supply shifts right and the price falls","nothing changes","the price rises because demand increases"],["salen empresas y el precio sube","entran empresas, la oferta se desplaza a la derecha y el precio baja","no cambia nada","el precio sube porque aumenta la demanda"]],a:1,
+e:["Profits attract firms → more supply → the price falls until profit = 0.","Los beneficios atraen empresas → más oferta → baja el precio hasta que el beneficio = 0."]},
+{id:"c8",s:"t46",src:["T4 · Long-run price","T4 · Precio a largo plazo"],
+q:["Each firm has C(q) = q² + 16. What is the long-run equilibrium price?","Cada empresa tiene C(q) = q² + 16. ¿Cuál es el precio de equilibrio a largo plazo?"],
+o:[["4","8","16","2"],["4","8","16","2"]],a:1,
+e:["AC = q + 16/q, MC = 2q. MC = AC → q = 16/q → q = 4. P = MC(4) = 8.","CMe = q + 16/q, CMg = 2q. CMg = CMe → q = 16/q → q = 4. P = CMg(4) = 8."]},
+{id:"c9",s:"t46",src:["T4 · Market supply","T4 · Oferta de mercado"],
+q:["There are 50 identical firms, each with supply q = P/4. Market supply is:","Hay 50 empresas iguales, cada una con oferta q = P/4. La oferta de mercado es:"],
+o:[["Q = P/200","Q = 12.5P","Q = 50 + P/4","Q = 200P"],["Q = P/200","Q = 12,5P","Q = 50 + P/4","Q = 200P"]],a:1,
+e:["Q = n·q = 50·P/4 = 12.5P. Quantities are added, not prices.","Q = n·q = 50·P/4 = 12,5P. Se suman las cantidades, no los precios."]},
+{id:"c10",s:"t46",src:["T4 · Producer surplus","T4 · Excedente del productor"],
+q:["In the short run, producer surplus equals:","En el corto plazo, el excedente del productor es igual a:"],
+o:[["profit","profit + fixed cost","revenue − fixed cost","total cost"],["el beneficio","beneficio + coste fijo","ingreso − coste fijo","el coste total"]],a:1,
+e:["PS = revenue − variable cost = profit + FC. In the long run (FC = 0), PS = profit.","EP = ingreso − coste variable = beneficio + CF. En el largo plazo (CF = 0), EP = beneficio."]},
+{id:"c11",s:"t46",src:["T4 · Tax incidence","T4 · Incidencia del impuesto"],
+q:["A per-unit tax is imposed in a competitive market. Who bears most of the burden?","Se introduce un impuesto por unidad en un mercado competitivo. ¿Quién soporta la mayor parte?"],
+o:[["Always the consumers","Always the producers","The side of the market that is more inelastic","The side that is more elastic"],["Siempre los consumidores","Siempre los productores","El lado del mercado que es más inelástico","El lado que es más elástico"]],a:2,
+e:["The side that can least escape bears more of the tax, i.e. the more inelastic side.","Soporta más el impuesto el lado que menos puede escapar, es decir, el más inelástico."]},
+{id:"c12",s:"t46",src:["T4 · Efficiency","T4 · Eficiencia"],
+q:["Why is the perfectly competitive equilibrium efficient?","¿Por qué es eficiente el equilibrio de competencia perfecta?"],
+o:[["Because profits are always zero","Because P = MC, so total surplus is maximized","Because there is only one firm","Because prices are fixed by the government"],["Porque los beneficios siempre son cero","Porque P = CMg, así que el excedente total es máximo","Porque solo hay una empresa","Porque el gobierno fija los precios"]],a:1,
+e:["With P = MC every unit worth more to consumers than it costs gets produced → maximum total surplus, no DWL.","Con P = CMg se producen todas las unidades que valen para el consumidor más de lo que cuestan → excedente total máximo, sin PIE."]},
+{id:"c13",s:"t46",src:["T4 · Supply curve","T4 · Curva de oferta"],
+q:["A competitive firm's short-run supply curve is:","La curva de oferta a corto plazo de una empresa competitiva es:"],
+o:[["its AC curve","its MC curve above the minimum of AVC","its MC curve above the minimum of AC","its demand curve"],["su curva de CMe","su curva de CMg por encima del mínimo del CVMe","su curva de CMg por encima del mínimo del CMe","su curva de demanda"]],a:1,
+e:["The firm produces where P = MC, but only if P ≥ min AVC → supply = MC above min AVC.","La empresa produce donde P = CMg, pero solo si P ≥ mín CVMe → oferta = CMg por encima del mín CVMe."]},
+{id:"c14",s:"t46",src:["T4 · Long-run supply","T4 · Oferta a largo plazo"],
+q:["In a constant-cost industry with free entry, the long-run market supply curve is:","En una industria de costes constantes con libre entrada, la curva de oferta de mercado a largo plazo es:"],
+o:[["vertical","upward-sloping","horizontal at P = min AC","downward-sloping"],["vertical","creciente","horizontal en P = mín CMe","decreciente"]],a:2,
+e:["If demand rises, firms enter until the price returns to min AC → horizontal supply at that price.","Si sube la demanda, entran empresas hasta que el precio vuelve al mín CMe → oferta horizontal en ese precio."]},
+{id:"c15",s:"t46",src:["T4 · Constant MC","T4 · CMg constante"],
+q:["A competitive firm has C(q) = 40q. Its supply is:","Una empresa competitiva tiene C(q) = 40q. Su oferta es:"],
+o:[["q = P/40","horizontal at P = 40","vertical at q = 40","q = 0 for any price"],["q = P/40","horizontal en P = 40","vertical en q = 40","q = 0 para cualquier precio"]],a:1,
+e:["MC = AC = 40 constant: q = 0 if P < 40, any q if P = 40, q → ∞ if P > 40 → horizontal supply at 40.","CMg = CMe = 40 constante: q = 0 si P < 40, cualquier q si P = 40, q → ∞ si P > 40 → oferta horizontal en 40."]},
+{id:"c16",s:"t46",src:["T5 · Marginal revenue","T5 · Ingreso marginal"],
+q:["Why is MR < P for a monopolist?","¿Por qué IMg < P para un monopolista?"],
+o:[["Because MC is increasing","Because to sell one more unit it must lower the price on all units","Because of taxes","Because demand is horizontal"],["Porque el CMg es creciente","Porque para vender una unidad más tiene que bajar el precio de todas las unidades","Por los impuestos","Porque la demanda es horizontal"]],a:1,
+e:["By lowering the price to sell one more unit, it loses revenue on all the units it already sold (inframarginal units).","Al bajar el precio para vender una unidad más, pierde ingresos en todas las unidades que ya vendía (unidades inframarginales)."]},
+{id:"c17",s:"t46",src:["T5 · MR","T5 · IMg"],
+q:["Inverse demand P = 50 − 2Q. The monopolist's MR is:","Demanda inversa P = 50 − 2Q. El IMg del monopolista es:"],
+o:[["MR = 50 − 2Q","MR = 50 − 4Q","MR = 25 − Q","MR = 50 − Q"],["IMg = 50 − 2Q","IMg = 50 − 4Q","IMg = 25 − Q","IMg = 50 − Q"]],a:1,
+e:["R = 50Q − 2Q² → MR = 50 − 4Q. With linear demand: same intercept, twice the slope.","I = 50Q − 2Q² → IMg = 50 − 4Q. Con demanda lineal: mismo corte, el doble de pendiente."]},
+{id:"c18",s:"t46",src:["T5 · Monopoly optimum","T5 · Óptimo del monopolio"],
+q:["P = 50 − 2Q and MC = 10. The monopolist chooses:","P = 50 − 2Q y CMg = 10. El monopolista elige:"],
+o:[["Q = 20, P = 10","Q = 10, P = 30","Q = 10, P = 10","Q = 15, P = 20"],["Q = 20, P = 10","Q = 10, P = 30","Q = 10, P = 10","Q = 15, P = 20"]],a:1,
+e:["MR = MC → 50 − 4Q = 10 → Q = 10. The price comes from demand: P = 50 − 20 = 30.","IMg = CMg → 50 − 4Q = 10 → Q = 10. El precio sale de la demanda: P = 50 − 20 = 30."]},
+{id:"c19",s:"t46",src:["T5 · Lerner index","T5 · Índice de Lerner"],
+q:["A monopolist sets P = 30 with MC = 10. What is its markup (Lerner index)?","Un monopolista fija P = 30 con CMg = 10. ¿Cuál es su margen (índice de Lerner)?"],
+o:[["20","3","2/3","1/3"],["20","3","2/3","1/3"]],a:2,
+e:["Lerner = (P − MC)/P = (30 − 10)/30 = 2/3.","Lerner = (P − CMg)/P = (30 − 10)/30 = 2/3."]},
+{id:"c20",s:"t46",src:["T5 · Elasticity","T5 · Elasticidad"],
+q:["A profit-maximizing monopolist always produces where demand is:","Un monopolista que maximiza beneficios siempre produce donde la demanda es:"],
+o:[["inelastic (|ε| < 1)","elastic (|ε| > 1)","unit elastic","perfectly inelastic"],["inelástica (|ε| < 1)","elástica (|ε| > 1)","de elasticidad unitaria","perfectamente inelástica"]],a:1,
+e:["In the inelastic range MR < 0. Since MC > 0, MR = MC can only happen where MR > 0, i.e. |ε| > 1.","En el tramo inelástico, IMg < 0. Como CMg > 0, IMg = CMg solo puede darse donde IMg > 0, es decir, |ε| > 1."]},
+{id:"c21",s:"t46",src:["T5 · Lerner index","T5 · Índice de Lerner"],
+q:["At the monopolist's optimum, the price elasticity of demand is −4. Its Lerner index is:","En el óptimo del monopolista, la elasticidad precio de la demanda es −4. Su índice de Lerner es:"],
+o:[["4","0.25","−4","0.75"],["4","0,25","−4","0,75"]],a:1,
+e:["(P − MC)/P = −1/ε = 1/4 = 0.25. The more elastic demand is, the smaller the markup.","(P − CMg)/P = −1/ε = 1/4 = 0,25. Cuanto más elástica es la demanda, menor el margen."]},
+{id:"c22",s:"t46",src:["T5 · Monopoly vs competition","T5 · Monopolio vs competencia"],
+q:["Compared with perfect competition (same demand and MC), a monopoly has:","Comparado con la competencia perfecta (misma demanda y CMg), un monopolio tiene:"],
+o:[["higher P, lower Q and a deadweight loss","lower P and higher Q","the same P and Q","higher P and higher Q"],["P mayor, Q menor y una pérdida irrecuperable de eficiencia","P menor y Q mayor","el mismo P y Q","P mayor y Q mayor"]],a:0,
+e:["The monopolist restricts output to raise the price → units worth more than they cost are lost → DWL.","El monopolista restringe la cantidad para subir el precio → se pierden unidades que valían más de lo que costaban → PIE."]},
+{id:"c23",s:"t46",src:["T5 · Supply curve","T5 · Curva de oferta"],
+q:["Does a monopolist have a supply curve?","¿Tiene curva de oferta un monopolista?"],
+o:[["Yes, its MC curve","Yes, its MC above min AVC","No, because its price depends on demand as well as MC","Yes, its MR curve"],["Sí, su curva de CMg","Sí, su CMg por encima del mín CVMe","No, porque su precio depende de la demanda además del CMg","Sí, su curva de IMg"]],a:2,
+e:["There is no unique price–quantity relation: the price depends on the shape of demand. That is why a monopoly has no supply curve.","No hay una relación única precio–cantidad: el precio depende de la forma de la demanda. Por eso el monopolio no tiene curva de oferta."]},
+{id:"c24",s:"t46",src:["T5 · Price discrimination","T5 · Discriminación de precios"],
+q:["Under first-degree (perfect) price discrimination:","Con discriminación de precios de primer grado (perfecta):"],
+o:[["every consumer pays the same price","each consumer pays their willingness to pay, CS = 0 and there is no DWL","consumers self-select among packages","prices differ between groups by elasticity"],["todos los consumidores pagan el mismo precio","cada consumidor paga su disposición a pagar, EC = 0 y no hay PIE","los consumidores se autoseleccionan entre paquetes","los precios difieren entre grupos según su elasticidad"]],a:1,
+e:["It charges each consumer their WTP: it takes all the surplus but produces the efficient quantity → no DWL.","Cobra a cada uno su disposición a pagar: se lleva todo el excedente, pero produce la cantidad eficiente → sin PIE."]},
+{id:"c25",s:"t46",src:["T5 · Third-degree discrimination","T5 · Discriminación de tercer grado"],
+q:["With third-degree price discrimination, the monopolist charges a higher price in the market where demand is:","Con discriminación de precios de tercer grado, el monopolista cobra un precio mayor en el mercado donde la demanda es:"],
+o:[["more elastic","less elastic","larger","flatter"],["más elástica","menos elástica","mayor","más plana"]],a:1,
+e:["Lerner = −1/ε: where demand is less elastic, the markup and the price are higher.","Lerner = −1/ε: donde la demanda es menos elástica, el margen y el precio son mayores."]},
+{id:"c26",s:"t46",src:["T5 · Taxes","T5 · Impuestos"],
+q:["A monopolist with constant MC faces linear demand. A per-unit tax t is introduced. The price rises by:","Un monopolista con CMg constante tiene demanda lineal. Se introduce un impuesto por unidad t. El precio sube:"],
+o:[["t","t/2","2t","0"],["t","t/2","2t","0"]],a:1,
+e:["With P = a − bQ and MC = c, P* = (a + c)/2. With the tax, P* = (a + c + t)/2 → the price rises by t/2.","Con P = a − bQ y CMg = c, P* = (a + c)/2. Con el impuesto, P* = (a + c + t)/2 → el precio sube t/2."]},
+{id:"c27",s:"t46",src:["T5 · Natural monopoly","T5 · Monopolio natural"],
+q:["A natural monopoly arises when:","Un monopolio natural surge cuando:"],
+o:[["the government grants a patent","average cost falls over the whole relevant range of output (economies of scale)","demand is perfectly elastic","MC is increasing"],["el gobierno concede una patente","el coste medio baja en todo el rango relevante de producción (economías de escala)","la demanda es perfectamente elástica","el CMg es creciente"]],a:1,
+e:["If AC falls with output, a single firm produces more cheaply than several → natural monopoly.","Si el CMe baja con la producción, una sola empresa produce más barato que varias → monopolio natural."]},
+{id:"c28",s:"t46",src:["T5 · Fixed cost","T5 · Coste fijo"],
+q:["A monopolist's fixed cost increases (and profit stays positive). Its optimal price and quantity:","Sube el coste fijo de un monopolista (y el beneficio sigue siendo positivo). Su precio y cantidad óptimos:"],
+o:[["both increase","do not change; only profit falls","price rises, quantity falls","both fall"],["suben los dos","no cambian; solo baja el beneficio","el precio sube y la cantidad baja","bajan los dos"]],a:1,
+e:["FC does not affect MC or MR → same Q and same P. Only profit falls. If profit turned negative in the long run, it would exit.","El CF no afecta al CMg ni al IMg → misma Q y mismo P. Solo baja el beneficio. Si pasara a ser negativo en el largo plazo, saldría."]},
+{id:"c29",s:"t46",src:["T5 · Long run","T5 · Largo plazo"],
+q:["Why can a monopolist keep positive profits in the long run?","¿Por qué un monopolista puede mantener beneficios positivos a largo plazo?"],
+o:[["Because of barriers to entry","Because MC = P","Because demand is horizontal","It cannot; profits are always zero in the long run"],["Por las barreras de entrada","Porque CMg = P","Porque la demanda es horizontal","No puede; a largo plazo el beneficio siempre es cero"]],a:0,
+e:["Barriers to entry stop competitors from entering and pushing the price down.","Las barreras de entrada impiden que entren competidores que bajen el precio."]},
+{id:"c30",s:"t46",src:["T5 · Subsidy","T5 · Subvención"],
+q:["A government wants the monopolist to produce the competitive quantity. Which tool can achieve it?","El gobierno quiere que el monopolista produzca la cantidad competitiva. ¿Qué herramienta lo consigue?"],
+o:[["A per-unit tax","A per-unit subsidy that lowers the effective MC","A lump-sum tax","A price floor above the monopoly price"],["Un impuesto por unidad","Una subvención por unidad que baje el CMg efectivo","Un impuesto de cuantía fija","Un precio mínimo por encima del precio de monopolio"]],a:1,
+e:["The subsidy lowers the effective MC → MR = MC − s holds at a larger quantity. Well chosen, it leads to the competitive quantity.","La subvención baja el CMg efectivo → IMg = CMg − s se cumple en una cantidad mayor. Bien elegida, lleva a la cantidad competitiva."]},
+{id:"c31",s:"t46",src:["T6 · Cournot","T6 · Cournot"],
+q:["In the Cournot model, firms...","En el modelo de Cournot, las empresas..."],
+o:[["choose prices simultaneously","choose quantities simultaneously, each taking the other's quantity as given","collude to maximize joint profits","choose quantities one after another"],["eligen precios a la vez","eligen cantidades a la vez, cada una tomando como dada la de la otra","se coluden para maximizar el beneficio conjunto","eligen cantidades una después de otra"]],a:1,
+e:["Cournot = simultaneous competition in quantities; each firm best-responds to the other's quantity.","Cournot = competencia en cantidades, simultánea; cada empresa responde de forma óptima a la cantidad de la otra."]},
+{id:"c32",s:"t46",src:["T6 · Reaction function","T6 · Función de reacción"],
+q:["Firm 1's reaction function is q1 = 30 − 0.5q2. It tells us:","La función de reacción de la empresa 1 es q1 = 30 − 0,5q2. Nos dice:"],
+o:[["firm 1's profit for each q2","firm 1's profit-maximizing quantity for each quantity produced by firm 2","the market price","the equilibrium quantity"],["el beneficio de la empresa 1 para cada q2","la cantidad que maximiza el beneficio de la empresa 1 para cada cantidad de la empresa 2","el precio de mercado","la cantidad de equilibrio"]],a:1,
+e:["The reaction function (best response) gives the optimal q1 for each q2. If the rival produces more, firm 1 should produce less.","La función de reacción (mejor respuesta) da la q1 óptima para cada q2. Si la rival produce más, a la empresa 1 le conviene producir menos."]},
+{id:"c33",s:"t46",src:["T6 · Cournot equilibrium","T6 · Equilibrio de Cournot"],
+q:["Symmetric reaction functions: q1 = 30 − 0.5q2 and q2 = 30 − 0.5q1. The equilibrium is:","Funciones de reacción simétricas: q1 = 30 − 0,5q2 y q2 = 30 − 0,5q1. El equilibrio es:"],
+o:[["q1 = q2 = 30","q1 = q2 = 20","q1 = q2 = 15","q1 = 30, q2 = 0"],["q1 = q2 = 30","q1 = q2 = 20","q1 = q2 = 15","q1 = 30, q2 = 0"]],a:1,
+e:["By symmetry q1 = q2 = q: q = 30 − 0.5q → 1.5q = 30 → q = 20.","Por simetría q1 = q2 = q: q = 30 − 0,5q → 1,5q = 30 → q = 20."]},
+{id:"c34",s:"t46",src:["T6 · Cournot vs monopoly","T6 · Cournot vs monopolio"],
+q:["Compared with monopoly, a Cournot duopoly (same demand and MC) has:","Comparado con el monopolio, un duopolio de Cournot (misma demanda y CMg) tiene:"],
+o:[["higher price and lower total quantity","lower price, higher quantity and higher consumer surplus","the same outcome","lower consumer surplus"],["precio mayor y cantidad total menor","precio menor, cantidad mayor y más excedente del consumidor","el mismo resultado","menos excedente del consumidor"]],a:1,
+e:["Competition pushes quantity up and price down → CS ↑, total surplus ↑ and DWL ↓.","La competencia empuja la cantidad hacia arriba y el precio hacia abajo → EC ↑, excedente total ↑ y PIE ↓."]},
+{id:"c35",s:"t46",src:["T6 · Many firms","T6 · Muchas empresas"],
+q:["As the number of firms in a Cournot market grows very large, the price approaches:","Cuando el número de empresas en un mercado de Cournot se hace muy grande, el precio se acerca a:"],
+o:[["the monopoly price","marginal cost","zero","average fixed cost"],["el precio de monopolio","el coste marginal","cero","el coste fijo medio"]],a:1,
+e:["With many firms each has tiny market power → the outcome converges to perfect competition: P → MC.","Con muchas empresas cada una tiene un poder de mercado ínfimo → el resultado converge a competencia perfecta: P → CMg."]},
+{id:"c36",s:"t46",src:["T6 · Nash equilibrium","T6 · Equilibrio de Nash"],
+q:["A Nash equilibrium is a combination of strategies in which...","Un equilibrio de Nash es una combinación de estrategias en la que..."],
+o:[["players maximize their joint payoff","each player's strategy is a best response to the other players' strategies","one player gets the highest payoff","players cooperate"],["los jugadores maximizan su pago conjunto","la estrategia de cada jugador es una mejor respuesta a las de los demás","un jugador obtiene el mayor pago","los jugadores cooperan"]],a:1,
+e:["Nobody gains by changing their strategy alone, given what the others do.","Nadie gana cambiando su estrategia por su cuenta, dado lo que hacen los demás."]},
+{id:"c37",s:"t46",src:["T6 · Payoff matrix","T6 · Matriz de pagos"],
+q:["Two firms choose a High (H) or Low (L) price. Payoffs (A, B):\n(H,H) = (10,10)   (H,L) = (2,14)\n(L,H) = (14,2)     (L,L) = (5,5)\n\nWhat is the Nash equilibrium?","Dos empresas eligen precio Alto (H) o Bajo (L). Pagos (A, B):\n(H,H) = (10,10)   (H,L) = (2,14)\n(L,H) = (14,2)     (L,L) = (5,5)\n\n¿Cuál es el equilibrio de Nash?"],
+o:[["(H, H)","(L, L)","(H, L) and (L, H)","There is no Nash equilibrium"],["(H, H)","(L, L)","(H, L) y (L, H)","No hay equilibrio de Nash"]],a:1,
+e:["For each firm, L is better whether the other plays H (14 > 10) or L (5 > 2) → (L, L). It is a prisoner's dilemma: both would be better off at (H, H).","Para cada empresa, L es mejor tanto si la otra elige H (14 > 10) como si elige L (5 > 2) → (L, L). Es un dilema del prisionero: los dos estarían mejor en (H, H)."]},
+{id:"c38",s:"t46",src:["T6 · Dominant strategy","T6 · Estrategia dominante"],
+q:["In the previous game ((H,H) = (10,10), (H,L) = (2,14), (L,H) = (14,2), (L,L) = (5,5)), which statement is correct?","En el juego anterior ((H,H) = (10,10), (H,L) = (2,14), (L,H) = (14,2), (L,L) = (5,5)), ¿qué afirmación es correcta?"],
+o:[["H is a dominant strategy for both firms.","L is a dominant strategy for both firms.","No firm has a dominant strategy.","Only firm A has a dominant strategy."],["H es una estrategia dominante para las dos empresas.","L es una estrategia dominante para las dos empresas.","Ninguna empresa tiene estrategia dominante.","Solo la empresa A tiene estrategia dominante."]],a:1,
+e:["L pays more than H whatever the other firm does → dominant strategy for both.","L da más pago que H haga lo que haga la otra empresa → estrategia dominante para las dos."]},
+{id:"c39",s:"t46",src:["T6 · Multiple equilibria","T6 · Equilibrios múltiples"],
+q:["Payoffs (A, B):\n(X,X) = (3,3)   (X,Y) = (0,0)\n(Y,X) = (0,0)   (Y,Y) = (1,1)\n\nHow many pure-strategy Nash equilibria are there?","Pagos (A, B):\n(X,X) = (3,3)   (X,Y) = (0,0)\n(Y,X) = (0,0)   (Y,Y) = (1,1)\n\n¿Cuántos equilibrios de Nash en estrategias puras hay?"],
+o:[["0","1","2","4"],["0","1","2","4"]],a:2,
+e:["(X,X) and (Y,Y): in both, nobody gains by deviating. It is a coordination game with 2 Nash equilibria.","(X,X) y (Y,Y): en los dos, nadie gana desviándose. Es un juego de coordinación con 2 equilibrios de Nash."]},
+{id:"c40",s:"t46",src:["T6 · Sequential games","T6 · Juegos secuenciales"],
+q:["In a sequential game, the equilibrium is found by:","En un juego secuencial, el equilibrio se encuentra mediante:"],
+o:[["choosing the highest payoff in the matrix","backward induction: the first mover anticipates the second mover's best response","assuming both move at the same time","choosing randomly"],["elegir el mayor pago de la matriz","inducción hacia atrás: el primero en mover anticipa la mejor respuesta del segundo","suponer que los dos mueven a la vez","elegir al azar"]],a:1,
+e:["Solve from the end: first the second player's best response, then the first player chooses knowing how the other will react.","Se resuelve desde el final: primero la mejor respuesta del segundo jugador y después el primero elige sabiendo cómo reaccionará."]}
+];
+
+/* MIXTAS — 50 preguntas de todos los temas — [EN, ES] */
+const Q_MIX=[
+{id:"x1",s:"mix",src:["Mixed · Perfect substitutes","Mixtas · Sustitutivos perfectos"],
+q:["u(x, y) = x + 2y, px = 2, py = 3, I = 12. What is the optimal bundle?","u(x, y) = x + 2y, px = 2, py = 3, I = 12. ¿Cuál es la cesta óptima?"],
+o:[["(6, 0)","(0, 4)","(3, 2)","(2, 2.67)"],["(6, 0)","(0, 4)","(3, 2)","(2; 2,67)"]],a:1,
+e:["Perfect substitutes → corner. MUx/px = 1/2 = 0.5 < MUy/py = 2/3 ≈ 0.67 → only y: y = 12/3 = 4.","Sustitutivos perfectos → esquina. UMgx/px = 1/2 = 0,5 < UMgy/py = 2/3 ≈ 0,67 → solo y: y = 12/3 = 4."]},
+{id:"x2",s:"mix",src:["Mixed · Perfect complements","Mixtas · Complementarios perfectos"],
+q:["u(x, y) = min{2x, y}, px = 1, py = 2, I = 20. What is the optimal bundle?","u(x, y) = min{2x, y}, px = 1, py = 2, I = 20. ¿Cuál es la cesta óptima?"],
+o:[["(4, 8)","(8, 4)","(10, 5)","(20, 0)"],["(4, 8)","(8, 4)","(10, 5)","(20, 0)"]],a:0,
+e:["Corner of the L: 2x = y. Budget: x + 2·(2x) = 20 → 5x = 20 → x = 4, y = 8.","Vértice de la L: 2x = y. Presupuesto: x + 2·(2x) = 20 → 5x = 20 → x = 4, y = 8."]},
+{id:"x3",s:"mix",src:["Mixed · Cobb-Douglas","Mixtas · Cobb-Douglas"],
+q:["u(x, y) = x²·y², I = 40, px = 4, py = 5. What is the optimal bundle?","u(x, y) = x²·y², I = 40, px = 4, py = 5. ¿Cuál es la cesta óptima?"],
+o:[["(5, 4)","(4, 5)","(10, 0)","(2.5, 6)"],["(5, 4)","(4, 5)","(10, 0)","(2,5; 6)"]],a:0,
+e:["Equal exponents → half of income on each good: x = 20/4 = 5, y = 20/5 = 4. (MRS = y/x = 4/5 = px/py ✓)","Exponentes iguales → mitad de la renta en cada bien: x = 20/4 = 5, y = 20/5 = 4. (RMS = y/x = 4/5 = px/py ✓)"]},
+{id:"x4",s:"mix",src:["Mixed · Budget constraint","Mixtas · Restricción presupuestaria"],
+q:["I = 60, px = 3, py = 6. With x on the horizontal axis, the budget line:","I = 60, px = 3, py = 6. Con x en el eje horizontal, la recta presupuestaria:"],
+o:[["cuts the x-axis at 20 and the y-axis at 10, with slope −0.5","cuts the x-axis at 10 and the y-axis at 20, with slope −2","cuts both axes at 20","has slope −2"],["corta el eje x en 20 y el eje y en 10, con pendiente −0,5","corta el eje x en 10 y el eje y en 20, con pendiente −2","corta los dos ejes en 20","tiene pendiente −2"]],a:0,
+e:["x-intercept = I/px = 20, y-intercept = I/py = 10, slope = −px/py = −3/6 = −0.5.","Corte x = I/px = 20, corte y = I/py = 10, pendiente = −px/py = −3/6 = −0,5."]},
+{id:"x5",s:"mix",src:["Mixed · Utility functions","Mixtas · Funciones de utilidad"],
+q:["Do u(x, y) = x·y and v(x, y) = ln x + ln y represent the same preferences?","¿Representan las mismas preferencias u(x, y) = x·y y v(x, y) = ln x + ln y?"],
+o:[["Yes: v is an increasing transformation of u, so the MRS is the same","No: they give different utility numbers","No: v has a constant MRS","Only if prices are equal"],["Sí: v es una transformación creciente de u, así que la RMS es la misma","No: dan números de utilidad distintos","No: v tiene RMS constante","Solo si los precios son iguales"]],a:0,
+e:["v = ln(u), an increasing transformation. Utility numbers change but the ranking of bundles and the MRS (y/x in both) do not.","v = ln(u), una transformación creciente. Cambian los números de utilidad, pero no el orden de las cestas ni la RMS (y/x en las dos)."]},
+{id:"x6",s:"mix",src:["Mixed · Preferences","Mixtas · Preferencias"],
+q:["A diminishing MRS along an indifference curve means that the indifference curves are:","Una RMS decreciente a lo largo de una curva de indiferencia significa que las curvas de indiferencia son:"],
+o:[["straight lines","convex to the origin","L-shaped","upward-sloping"],["líneas rectas","convexas respecto al origen","en forma de L","crecientes"]],a:1,
+e:["The more x you have, the less y you give up for one more unit of x → the curve flattens → convex (preference for balanced bundles).","Cuanta más x tienes, menos y das por una unidad más de x → la curva se aplana → convexa (preferencia por cestas equilibradas)."]},
+{id:"x7",s:"mix",src:["Mixed · Indifference curves","Mixtas · Curvas de indiferencia"],
+q:["Which statement about indifference curves is correct?","¿Qué afirmación sobre las curvas de indiferencia es correcta?"],
+o:[["Bundles on the same curve give the same utility; curves further from the origin give more utility","Bundles on the same curve cost the same","Curves closer to the origin give more utility","Each consumer has only one indifference curve"],["Las cestas de una misma curva dan la misma utilidad; las curvas más alejadas del origen dan más utilidad","Las cestas de una misma curva cuestan lo mismo","Las curvas más cercanas al origen dan más utilidad","Cada consumidor tiene una sola curva de indiferencia"]],a:0,
+e:["An indifference curve joins bundles with the same utility. With 'more is better', curves further out mean more utility. Equal cost is the budget line.","Una curva de indiferencia une cestas con la misma utilidad. Si más es mejor, las curvas más alejadas dan más utilidad. Mismo coste es la recta presupuestaria."]},
+{id:"x8",s:"mix",src:["Mixed · Corner solutions","Mixtas · Soluciones de esquina"],
+q:["A corner solution (consuming only one good) is typical when:","Una solución de esquina (consumir solo un bien) es típica cuando:"],
+o:[["goods are perfect complements","goods are perfect substitutes and MUx/px ≠ MUy/py","preferences are Cobb-Douglas","income is very high"],["los bienes son complementarios perfectos","los bienes son sustitutivos perfectos y UMgx/px ≠ UMgy/py","las preferencias son Cobb-Douglas","la renta es muy alta"]],a:1,
+e:["With perfect substitutes the MRS is constant: the consumer spends everything on the good with the higher MU per euro.","Con sustitutivos perfectos la RMS es constante: el consumidor lo gasta todo en el bien con mayor UMg por euro."]},
+{id:"x9",s:"mix",src:["Mixed · Elasticities","Mixtas · Elasticidades"],
+q:["The demand for x is x = 0.4·I / px. Which is correct?","La demanda de x es x = 0,4·I / px. ¿Qué es correcto?"],
+o:[["Income elasticity = 1 and price elasticity = −1","Income elasticity = 0.4 and price elasticity = −0.4","Income elasticity = 1 and price elasticity = 0","Income elasticity = −1 and price elasticity = 1"],["Elasticidad renta = 1 y elasticidad precio = −1","Elasticidad renta = 0,4 y elasticidad precio = −0,4","Elasticidad renta = 1 y elasticidad precio = 0","Elasticidad renta = −1 y elasticidad precio = 1"]],a:0,
+e:["Exponent shortcut: x = 0.4·I¹·px^(−1) → income elasticity = 1, price elasticity = −1. The 0.4 does not matter.","Atajo del exponente: x = 0,4·I¹·px^(−1) → elasticidad renta = 1, elasticidad precio = −1. El 0,4 no influye."]},
+{id:"x10",s:"mix",src:["Mixed · Price elasticity","Mixtas · Elasticidad precio"],
+q:["The price falls 10% and the quantity demanded rises 25%. What happens to revenue?","El precio baja un 10% y la cantidad demandada sube un 25%. ¿Qué pasa con el ingreso?"],
+o:[["It rises, because demand is elastic (ε = −2.5)","It falls, because demand is inelastic","It stays the same, because demand is unit elastic","It falls, because the price fell"],["Sube, porque la demanda es elástica (ε = −2,5)","Baja, porque la demanda es inelástica","No cambia, porque la elasticidad es unitaria","Baja, porque bajó el precio"]],a:0,
+e:["ε = 25%/(−10%) = −2.5 → elastic. Revenue: 0.9 × 1.25 = 1.125 → rises 12.5%.","ε = 25%/(−10%) = −2,5 → elástica. Ingreso: 0,9 × 1,25 = 1,125 → sube un 12,5%."]},
+{id:"x11",s:"mix",src:["Mixed · Linear demand","Mixtas · Demanda lineal"],
+q:["Demand is Q = 200 − 4P. At P = 25, the price elasticity of demand is:","La demanda es Q = 200 − 4P. En P = 25, la elasticidad precio de la demanda es:"],
+o:[["−1 (unit elastic)","−4","−0.25","−2"],["−1 (unitaria)","−4","−0,25","−2"]],a:0,
+e:["Q = 100. ε = (dQ/dP)·(P/Q) = −4·(25/100) = −1 → unit elastic: revenue is at its maximum here.","Q = 100. ε = (dQ/dP)·(P/Q) = −4·(25/100) = −1 → unitaria: aquí el ingreso es máximo."]},
+{id:"x12",s:"mix",src:["Mixed · Income elasticity","Mixtas · Elasticidad renta"],
+q:["Income rises 20% and the quantity demanded of a good falls 5%. The good is:","La renta sube un 20% y la cantidad demandada de un bien baja un 5%. El bien es:"],
+o:[["inferior (ε = −0.25)","a necessity (ε = 0.25)","a luxury","a Giffen good, for sure"],["inferior (ε = −0,25)","de primera necesidad (ε = 0,25)","de lujo","un bien Giffen, seguro"]],a:0,
+e:["ε_I = −5%/20% = −0.25 < 0 → inferior good. Being inferior does not make it Giffen (that is about price, not income).","ε_I = −5%/20% = −0,25 < 0 → bien inferior. Ser inferior no lo convierte en Giffen (eso tiene que ver con el precio, no con la renta)."]},
+{id:"x13",s:"mix",src:["Mixed · Necessity goods","Mixtas · Bienes de primera necesidad"],
+q:["For a necessity (0 < ε_I < 1), when income rises:","Para un bien de primera necesidad (0 < ε_I < 1), cuando sube la renta:"],
+o:[["the quantity falls","the quantity rises, but its share of the budget falls","the quantity rises and its share of the budget rises","nothing changes"],["la cantidad baja","la cantidad sube, pero su peso en el gasto baja","la cantidad sube y su peso en el gasto sube","no cambia nada"]],a:1,
+e:["0 < ε < 1: quantity grows, but less than income → the budget share falls. If the share rose, it would be a luxury.","0 < ε < 1: la cantidad crece, pero menos que la renta → su peso en el gasto baja. Si el peso subiera, sería un bien de lujo."]},
+{id:"x14",s:"mix",src:["Mixed · Demand curve","Mixtas · Curva de demanda"],
+q:["Which of these causes a movement ALONG the demand curve for a good (not a shift)?","¿Cuál de estos provoca un movimiento A LO LARGO de la curva de demanda de un bien (no un desplazamiento)?"],
+o:[["A change in the good's own price","A change in income","A change in the price of a substitute","A change in preferences"],["Un cambio en el precio del propio bien","Un cambio en la renta","Un cambio en el precio de un sustitutivo","Un cambio en las preferencias"]],a:0,
+e:["The demand curve plots quantity against the good's own price. Income, other prices and preferences shift the whole curve.","La curva de demanda relaciona la cantidad con el precio del propio bien. La renta, otros precios y las preferencias desplazan toda la curva."]},
+{id:"x15",s:"mix",src:["Mixed · Substitution effect","Mixtas · Efecto sustitución"],
+q:["When the price of a good rises, the substitution effect:","Cuando sube el precio de un bien, el efecto sustitución:"],
+o:[["always reduces the quantity demanded of that good","always increases the quantity demanded","depends on whether the good is normal or inferior","is always zero"],["siempre reduce la cantidad demandada de ese bien","siempre aumenta la cantidad demandada","depende de si el bien es normal o inferior","siempre es cero"]],a:0,
+e:["The substitution effect always goes against the price: the good is relatively more expensive, so you buy less of it. What depends on normal/inferior is the income effect.","El efecto sustitución siempre va en contra del precio: el bien es relativamente más caro, así que compras menos. Lo que depende de normal/inferior es el efecto renta."]},
+{id:"x16",s:"mix",src:["Mixed · Linear demand","Mixtas · Demanda lineal"],
+q:["Along a straight-line (linear) demand curve, as the price rises, demand becomes:","A lo largo de una demanda lineal (recta), a medida que sube el precio, la demanda se vuelve:"],
+o:[["more elastic","less elastic","equally elastic everywhere","perfectly inelastic"],["más elástica","menos elástica","igual de elástica en todos los puntos","perfectamente inelástica"]],a:0,
+e:["ε = (dQ/dP)·(P/Q): the slope is constant, but P/Q grows as P rises and Q falls → more elastic at the top.","ε = (dQ/dP)·(P/Q): la pendiente es constante, pero P/Q crece al subir P y bajar Q → más elástica en la parte alta."]},
+{id:"x17",s:"mix",src:["Mixed · Marginal product","Mixtas · Producto marginal"],
+q:["q = L^0.5·K^0.5. What is the marginal product of labor at L = 4, K = 16?","q = L^0,5·K^0,5. ¿Cuál es el producto marginal del trabajo en L = 4, K = 16?"],
+o:[["1","2","4","0.5"],["1","2","4","0,5"]],a:0,
+e:["MPL = 0.5·L^(−0.5)·K^0.5 = 0.5·√(K/L) = 0.5·√4 = 0.5·2 = 1.","PMgL = 0,5·L^(−0,5)·K^0,5 = 0,5·√(K/L) = 0,5·√4 = 0,5·2 = 1."]},
+{id:"x18",s:"mix",src:["Mixed · MRTS","Mixtas · RMST"],
+q:["q = 2K + 3L. What is the MRTS?","q = 2K + 3L. ¿Cuál es la RMST?"],
+o:[["3/2, constant","2/3, constant","K/L","It depends on L"],["3/2, constante","2/3, constante","K/L","Depende de L"]],a:0,
+e:["MPL = 3, MPK = 2 → MRTS = MPL/MPK = 3/2, constant: perfect substitutes, straight isoquants.","PMgL = 3, PMgK = 2 → RMST = PMgL/PMgK = 3/2, constante: sustitutivos perfectos, isocuantas rectas."]},
+{id:"x19",s:"mix",src:["Mixed · Cost function","Mixtas · Función de costes"],
+q:["q = min{L, 2K}, w = 10, r = 20. What is the cost function C(q)?","q = min{L, 2K}, w = 10, r = 20. ¿Cuál es la función de costes C(q)?"],
+o:[["C(q) = 20q","C(q) = 30q","C(q) = 50q","C(q) = 10q"],["C(q) = 20q","C(q) = 30q","C(q) = 50q","C(q) = 10q"]],a:0,
+e:["No excess input: q = L = 2K → L = q, K = q/2. C = 10·q + 20·(q/2) = 20q.","Sin factores sobrantes: q = L = 2K → L = q, K = q/2. C = 10·q + 20·(q/2) = 20q."]},
+{id:"x20",s:"mix",src:["Mixed · Cost minimization","Mixtas · Minimización de costes"],
+q:["q = L^0.5·K^0.5 and w = r. The cost-minimizing combination satisfies:","q = L^0,5·K^0,5 y w = r. La combinación que minimiza costes cumple:"],
+o:[["K = L","K = 2L","L = 2K","only labor is used"],["K = L","K = 2L","L = 2K","solo se usa trabajo"]],a:0,
+e:["MRTS = MPL/MPK = K/L. Optimum: K/L = w/r = 1 → K = L.","RMST = PMgL/PMgK = K/L. Óptimo: K/L = w/r = 1 → K = L."]},
+{id:"x21",s:"mix",src:["Mixed · Short-run costs","Mixtas · Costes a corto plazo"],
+q:["C(q) = 100 + 20q + q². Which is correct?","C(q) = 100 + 20q + q². ¿Qué es correcto?"],
+o:[["FC = 100, AVC = 20 + q and the shutdown price is 20","FC = 120 and AVC = q","FC = 100 and MC = 20 + q","AVC = 100/q + 20 + q"],["CF = 100, CVMe = 20 + q y el precio de cierre es 20","CF = 120 y CVMe = q","CF = 100 y CMg = 20 + q","CVMe = 100/q + 20 + q"]],a:0,
+e:["FC = 100. VC = 20q + q² → AVC = 20 + q, minimum 20 (at q → 0) = shutdown price. MC = 20 + 2q. The last option is AC, not AVC.","CF = 100. CV = 20q + q² → CVMe = 20 + q, mínimo 20 (en q → 0) = precio de cierre. CMg = 20 + 2q. La última opción es el CMe, no el CVMe."]},
+{id:"x22",s:"mix",src:["Mixed · Minimum AC","Mixtas · Mínimo del CMe"],
+q:["C(q) = 100 + q². At what output is average cost minimized, and what is its value?","C(q) = 100 + q². ¿En qué cantidad se minimiza el coste medio y cuánto vale?"],
+o:[["q = 10, AC = 20","q = 5, AC = 25","q = 100, AC = 101","q = 10, AC = 10"],["q = 10, CMe = 20","q = 5, CMe = 25","q = 100, CMe = 101","q = 10, CMe = 10"]],a:0,
+e:["AC = 100/q + q, MC = 2q. MC = AC → q = 100/q → q = 10. AC(10) = 10 + 10 = 20.","CMe = 100/q + q, CMg = 2q. CMg = CMe → q = 100/q → q = 10. CMe(10) = 10 + 10 = 20."]},
+{id:"x23",s:"mix",src:["Mixed · Cost curves","Mixtas · Curvas de costes"],
+q:["As output increases, average fixed cost (AFC):","Al aumentar la producción, el coste fijo medio (CFMe):"],
+o:[["always falls","always rises","first falls, then rises","stays constant"],["siempre baja","siempre sube","primero baja y luego sube","se mantiene constante"]],a:0,
+e:["AFC = FC/q: the same fixed cost spread over more units → it always falls.","CFMe = CF/q: el mismo coste fijo repartido entre más unidades → siempre baja."]},
+{id:"x24",s:"mix",src:["Mixed · MRTS","Mixtas · RMST"],
+q:["w = 12 and r = 4. At the cost-minimizing input combination, the MRTS is:","w = 12 y r = 4. En la combinación que minimiza costes, la RMST vale:"],
+o:[["3","1/3","48","8"],["3","1/3","48","8"]],a:0,
+e:["At the optimum MRTS = w/r = 12/4 = 3.","En el óptimo RMST = w/r = 12/4 = 3."]},
+{id:"x25",s:"mix",src:["Mixed · Isoquants","Mixtas · Isocuantas"],
+q:["Which statement about isoquants is correct?","¿Qué afirmación sobre las isocuantas es correcta?"],
+o:[["Isoquants further from the origin represent more output","All points on an isoquant have the same cost","Isoquants can cross","Their slope is −w/r"],["Las isocuantas más alejadas del origen representan más producción","Todos los puntos de una isocuanta tienen el mismo coste","Las isocuantas se pueden cortar","Su pendiente es −w/r"]],a:0,
+e:["An isoquant joins input combinations with the same output; further out = more output. Same cost and slope −w/r describe the isocost.","Una isocuanta une combinaciones con la misma producción; más alejada = más producción. Mismo coste y pendiente −w/r son de la isocoste."]},
+{id:"x26",s:"mix",src:["Mixed · Returns to scale","Mixtas · Rendimientos a escala"],
+q:["q = K·L. If both inputs double, output:","q = K·L. Si los dos factores se duplican, la producción:"],
+o:[["quadruples → increasing returns to scale","doubles → constant returns","less than doubles → decreasing returns","does not change"],["se multiplica por 4 → rendimientos crecientes a escala","se duplica → rendimientos constantes","crece menos del doble → rendimientos decrecientes","no cambia"]],a:0,
+e:["(2K)(2L) = 4KL. Sum of exponents = 2 > 1 → increasing returns to scale.","(2K)(2L) = 4KL. Suma de exponentes = 2 > 1 → rendimientos crecientes a escala."]},
+{id:"x27",s:"mix",src:["Mixed · Marginal cost","Mixtas · Coste marginal"],
+q:["In the short run (K fixed), the wage is w = 20 and the marginal product of labor is MPL = 4. What is the marginal cost?","En el corto plazo (K fijo), el salario es w = 20 y el producto marginal del trabajo es PMgL = 4. ¿Cuál es el coste marginal?"],
+o:[["5","80","24","0.2"],["5","80","24","0,2"]],a:0,
+e:["MC = w/MPL = 20/4 = 5: one more worker costs 20 and makes 4 units → 5 per unit.","CMg = w/PMgL = 20/4 = 5: un trabajador más cuesta 20 y produce 4 unidades → 5 por unidad."]},
+{id:"x28",s:"mix",src:["Mixed · Long-run costs","Mixtas · Costes a largo plazo"],
+q:["Compared with short-run cost, the long-run cost of producing any quantity is:","Comparado con el coste a corto plazo, el coste a largo plazo de producir cualquier cantidad es:"],
+o:[["lower or equal, because all inputs can be adjusted","always higher","always equal","impossible to compare"],["menor o igual, porque se pueden ajustar todos los factores","siempre mayor","siempre igual","imposible de comparar"]],a:0,
+e:["In the long run the firm can choose the best K for each q; in the short run K is fixed. More freedom → never more expensive (LR AC is the envelope of SR AC curves).","En el largo plazo la empresa elige el mejor K para cada q; en el corto plazo K está fijo. Más libertad → nunca más caro (el CMe a largo plazo es la envolvente de los de corto)."]},
+{id:"x29",s:"mix",src:["Mixed · Market equilibrium","Mixtas · Equilibrio de mercado"],
+q:["Demand Q = 120 − P and supply Q = 2P. What is the equilibrium?","Demanda Q = 120 − P y oferta Q = 2P. ¿Cuál es el equilibrio?"],
+o:[["P = 40, Q = 80","P = 60, Q = 60","P = 30, Q = 90","P = 80, Q = 40"],["P = 40, Q = 80","P = 60, Q = 60","P = 30, Q = 90","P = 80, Q = 40"]],a:0,
+e:["Supply = demand: 2P = 120 − P → 3P = 120 → P = 40, Q = 80.","Oferta = demanda: 2P = 120 − P → 3P = 120 → P = 40, Q = 80."]},
+{id:"x30",s:"mix",src:["Mixed · Firm supply","Mixtas · Oferta de la empresa"],
+q:["C(q) = 2q² + 8q + 50. What is the firm's short-run supply?","C(q) = 2q² + 8q + 50. ¿Cuál es la oferta de la empresa a corto plazo?"],
+o:[["q = (P − 8)/4 if P ≥ 8, and q = 0 otherwise","q = (P − 8)/2 if P ≥ 8","q = P/4 for any P","q = (P − 8)/4 if P ≥ 50"],["q = (P − 8)/4 si P ≥ 8, y q = 0 en otro caso","q = (P − 8)/2 si P ≥ 8","q = P/4 para cualquier P","q = (P − 8)/4 si P ≥ 50"]],a:0,
+e:["MC = 4q + 8 = P → q = (P − 8)/4. AVC = 2q + 8 → min AVC = 8 → q = 0 below P = 8.","CMg = 4q + 8 = P → q = (P − 8)/4. CVMe = 2q + 8 → mín CVMe = 8 → q = 0 por debajo de P = 8."]},
+{id:"x31",s:"mix",src:["Mixed · Long-run price","Mixtas · Precio a largo plazo"],
+q:["Each firm has C(q) = q² + 25. What are the long-run equilibrium price and output per firm?","Cada empresa tiene C(q) = q² + 25. ¿Cuáles son el precio de equilibrio a largo plazo y la producción de cada empresa?"],
+o:[["P = 10, q = 5","P = 25, q = 5","P = 5, q = 10","P = 10, q = 25"],["P = 10, q = 5","P = 25, q = 5","P = 5, q = 10","P = 10, q = 25"]],a:0,
+e:["MC = 2q, AC = q + 25/q. MC = AC → q = 25/q → q = 5. P = MC(5) = 10.","CMg = 2q, CMe = q + 25/q. CMg = CMe → q = 25/q → q = 5. P = CMg(5) = 10."]},
+{id:"x32",s:"mix",src:["Mixed · Market supply","Mixtas · Oferta de mercado"],
+q:["There are 100 identical firms, each with supply q = (P − 8)/4 for P ≥ 8. Market supply is:","Hay 100 empresas iguales, cada una con oferta q = (P − 8)/4 si P ≥ 8. La oferta de mercado es:"],
+o:[["Q = 25P − 200 for P ≥ 8","Q = (P − 8)/400","Q = 100P − 8","Q = 25P − 8"],["Q = 25P − 200 si P ≥ 8","Q = (P − 8)/400","Q = 100P − 8","Q = 25P − 8"]],a:0,
+e:["Q = 100·(P − 8)/4 = 25(P − 8) = 25P − 200. Multiply q by n, never the inverse supply.","Q = 100·(P − 8)/4 = 25(P − 8) = 25P − 200. Se multiplica q por n, nunca la oferta inversa."]},
+{id:"x33",s:"mix",src:["Mixed · Zero profit","Mixtas · Beneficio cero"],
+q:["In long-run equilibrium firms earn zero economic profit. Why do they stay in the market?","En el equilibrio de largo plazo las empresas tienen beneficio económico cero. ¿Por qué siguen en el mercado?"],
+o:[["Because economic cost already includes the opportunity cost: they earn a normal return","Because they hope prices will rise","Because the government forces them","They do not stay: they all exit"],["Porque el coste económico ya incluye el coste de oportunidad: obtienen un rendimiento normal","Porque esperan que suban los precios","Porque el gobierno les obliga","No se quedan: salen todas"]],a:0,
+e:["Zero economic profit means covering all costs, including the opportunity cost of the owner's resources. They do as well as in their best alternative.","Beneficio económico cero significa cubrir todos los costes, incluido el coste de oportunidad de los recursos del dueño. Les va igual que en su mejor alternativa."]},
+{id:"x34",s:"mix",src:["Mixed · Demand shock","Mixtas · Shock de demanda"],
+q:["In a competitive constant-cost industry, demand increases. What happens?","En una industria competitiva de costes constantes, aumenta la demanda. ¿Qué ocurre?"],
+o:[["In the short run P and profits rise; in the long run entry brings P back to min AC","P rises permanently","Nothing changes in the short run","Firms exit in the long run"],["A corto plazo suben P y los beneficios; a largo plazo la entrada devuelve P al mín CMe","P sube de forma permanente","A corto plazo no cambia nada","A largo plazo salen empresas"]],a:0,
+e:["Short run: higher demand → higher P → positive profits. Long run: profits attract entry → supply shifts right → P returns to min AC, with more firms.","Corto plazo: más demanda → P sube → beneficios positivos. Largo plazo: los beneficios atraen entrada → la oferta se desplaza a la derecha → P vuelve al mín CMe, con más empresas."]},
+{id:"x35",s:"mix",src:["Mixed · Taxes","Mixtas · Impuestos"],
+q:["Demand Q = 100 − P, supply Q = P. A per-unit tax of 10 is introduced. Which is correct?","Demanda Q = 100 − P, oferta Q = P. Se introduce un impuesto de 10 por unidad. ¿Qué es correcto?"],
+o:[["Consumers pay 55, producers receive 45, Q = 45","Consumers pay 60, producers receive 50, Q = 40","Consumers pay 50, producers receive 40, Q = 50","Consumers pay 55, producers receive 55, Q = 45"],["Los consumidores pagan 55, los productores reciben 45, Q = 45","Los consumidores pagan 60, los productores reciben 50, Q = 40","Los consumidores pagan 50, los productores reciben 40, Q = 50","Los consumidores pagan 55, los productores reciben 55, Q = 45"]],a:0,
+e:["Before: P = 50, Q = 50. With the tax: 100 − Pc = Pc − 10 → Pc = 55, Pp = 45, Q = 45. With equal slopes the burden is split equally.","Antes: P = 50, Q = 50. Con el impuesto: 100 − Pc = Pc − 10 → Pc = 55, Pp = 45, Q = 45. Con pendientes iguales la carga se reparte a medias."]},
+{id:"x36",s:"mix",src:["Mixed · Deadweight loss","Mixtas · Pérdida de eficiencia"],
+q:["Same market (Q = 100 − P, Q = P, tax of 10, Q falls from 50 to 45). What is the deadweight loss?","Mismo mercado (Q = 100 − P, Q = P, impuesto de 10, Q baja de 50 a 45). ¿Cuál es la pérdida irrecuperable de eficiencia?"],
+o:[["25","50","450","10"],["25","50","450","10"]],a:0,
+e:["DWL = ½·tax·ΔQ = ½·10·(50 − 45) = 25. 450 is the tax revenue (10 × 45).","PIE = ½·impuesto·ΔQ = ½·10·(50 − 45) = 25. 450 es la recaudación (10 × 45)."]},
+{id:"x37",s:"mix",src:["Mixed · Monopoly profit","Mixtas · Beneficio del monopolio"],
+q:["P = 100 − Q and MC = 20 (no fixed cost). The monopolist's profit is:","P = 100 − Q y CMg = 20 (sin coste fijo). El beneficio del monopolista es:"],
+o:[["1600","2400","800","3200"],["1600","2400","800","3200"]],a:0,
+e:["MR = 100 − 2Q = 20 → Q = 40, P = 60. Profit = (P − MC)·Q = (60 − 20)·40 = 1600.","IMg = 100 − 2Q = 20 → Q = 40, P = 60. Beneficio = (P − CMg)·Q = (60 − 20)·40 = 1600."]},
+{id:"x38",s:"mix",src:["Mixed · Monopoly DWL","Mixtas · PIE del monopolio"],
+q:["Same monopoly (P = 100 − Q, MC = 20, Q* = 40, P* = 60). What is the deadweight loss?","Mismo monopolio (P = 100 − Q, CMg = 20, Q* = 40, P* = 60). ¿Cuál es la pérdida irrecuperable de eficiencia?"],
+o:[["800","1600","400","3200"],["800","1600","400","3200"]],a:0,
+e:["Competitive Q: 100 − Q = 20 → Qc = 80. DWL = ½·(80 − 40)·(60 − 20) = ½·40·40 = 800.","Q competitiva: 100 − Q = 20 → Qc = 80. PIE = ½·(80 − 40)·(60 − 20) = ½·40·40 = 800."]},
+{id:"x39",s:"mix",src:["Mixed · Consumer surplus","Mixtas · Excedente del consumidor"],
+q:["Same monopoly (P = 100 − Q, Q* = 40, P* = 60). What is the consumer surplus?","Mismo monopolio (P = 100 − Q, Q* = 40, P* = 60). ¿Cuál es el excedente del consumidor?"],
+o:[["800","1600","2400","3200"],["800","1600","2400","3200"]],a:0,
+e:["CS = triangle between demand and P* = ½·40·(100 − 60) = 800.","EC = triángulo entre la demanda y P* = ½·40·(100 − 60) = 800."]},
+{id:"x40",s:"mix",src:["Mixed · Lerner index","Mixtas · Índice de Lerner"],
+q:["At the monopolist's optimum, the price elasticity of demand is −2 and MC = 30. What price does it set?","En el óptimo del monopolista, la elasticidad precio de la demanda es −2 y el CMg = 30. ¿Qué precio fija?"],
+o:[["60","45","30","15"],["60","45","30","15"]],a:0,
+e:["(P − MC)/P = −1/ε = 1/2 → P − 30 = P/2 → P = 60.","(P − CMg)/P = −1/ε = 1/2 → P − 30 = P/2 → P = 60."]},
+{id:"x41",s:"mix",src:["Mixed · Third-degree discrimination","Mixtas · Discriminación de tercer grado"],
+q:["A monopolist sells in two markets with MC = 12. At the optimum, elasticity is −2 in market A and −4 in market B. What prices does it set?","Un monopolista vende en dos mercados con CMg = 12. En el óptimo, la elasticidad es −2 en el mercado A y −4 en el B. ¿Qué precios fija?"],
+o:[["PA = 24, PB = 16","PA = 16, PB = 24","PA = PB = 20","PA = 24, PB = 48"],["PA = 24, PB = 16","PA = 16, PB = 24","PA = PB = 20","PA = 24, PB = 48"]],a:0,
+e:["P = MC/(1 − 1/|ε|). A: 12/(1 − 1/2) = 24. B: 12/(1 − 1/4) = 16. Higher price where demand is less elastic.","P = CMg/(1 − 1/|ε|). A: 12/(1 − 1/2) = 24. B: 12/(1 − 1/4) = 16. Precio mayor donde la demanda es menos elástica."]},
+{id:"x42",s:"mix",src:["Mixed · Lump-sum tax","Mixtas · Impuesto de cuantía fija"],
+q:["A lump-sum tax (a fixed amount, not per unit) is imposed on a monopolist that stays in the market. Its price and quantity:","Se pone un impuesto de cuantía fija (una cantidad fija, no por unidad) a un monopolista que sigue en el mercado. Su precio y su cantidad:"],
+o:[["do not change; only profit falls","both rise","price rises and quantity falls","both fall"],["no cambian; solo baja el beneficio","suben los dos","el precio sube y la cantidad baja","bajan los dos"]],a:0,
+e:["A lump-sum tax works like a fixed cost: it does not affect MR or MC, so the optimum (MR = MC) stays the same.","Un impuesto de cuantía fija funciona como un coste fijo: no afecta al IMg ni al CMg, así que el óptimo (IMg = CMg) no cambia."]},
+{id:"x43",s:"mix",src:["Mixed · Monopoly with zero MC","Mixtas · Monopolio con CMg cero"],
+q:["P = 100 − Q and MC = 0. The monopolist produces:","P = 100 − Q y CMg = 0. El monopolista produce:"],
+o:[["Q = 50, P = 50, where demand is unit elastic","Q = 100, P = 0","Q = 25, P = 75","Q = 50, P = 0"],["Q = 50, P = 50, donde la demanda tiene elasticidad unitaria","Q = 100, P = 0","Q = 25, P = 75","Q = 50, P = 0"]],a:0,
+e:["MR = 100 − 2Q = 0 → Q = 50, P = 50. With MC = 0 it maximizes revenue, which happens where |ε| = 1: ε = −1·(50/50) = −1.","IMg = 100 − 2Q = 0 → Q = 50, P = 50. Con CMg = 0 maximiza el ingreso, que ocurre donde |ε| = 1: ε = −1·(50/50) = −1."]},
+{id:"x44",s:"mix",src:["Mixed · Price regulation","Mixtas · Regulación de precios"],
+q:["The government imposes a maximum price on a monopolist equal to the competitive price (where demand = MC). What happens?","El gobierno impone al monopolista un precio máximo igual al precio competitivo (donde demanda = CMg). ¿Qué ocurre?"],
+o:[["The monopolist produces the competitive quantity and the DWL disappears","Output falls further","Nothing changes","The monopolist shuts down for sure"],["El monopolista produce la cantidad competitiva y desaparece la PIE","La producción baja todavía más","No cambia nada","El monopolista cierra seguro"]],a:0,
+e:["With the cap, the monopolist cannot raise the price by restricting output: up to the competitive quantity its MR is the capped price, so it produces where cap = MC → competitive outcome.","Con el tope, no puede subir el precio restringiendo la cantidad: hasta la cantidad competitiva su IMg es el precio tope, así que produce donde tope = CMg → resultado competitivo."]},
+{id:"x45",s:"mix",src:["Mixed · Cournot","Mixtas · Cournot"],
+q:["Two firms compete à la Cournot. P = 120 − Q, MC = 0. What is the equilibrium?","Dos empresas compiten a la Cournot. P = 120 − Q, CMg = 0. ¿Cuál es el equilibrio?"],
+o:[["q1 = q2 = 40, P = 40","q1 = q2 = 30, P = 60","q1 = q2 = 60, P = 0","q1 = q2 = 20, P = 80"],["q1 = q2 = 40, P = 40","q1 = q2 = 30, P = 60","q1 = q2 = 60, P = 0","q1 = q2 = 20, P = 80"]],a:0,
+e:["Firm 1: MR1 = 120 − 2q1 − q2 = 0 → q1 = 60 − q2/2. By symmetry q = 60 − q/2 → q = 40. Q = 80, P = 40.","Empresa 1: IMg1 = 120 − 2q1 − q2 = 0 → q1 = 60 − q2/2. Por simetría q = 60 − q/2 → q = 40. Q = 80, P = 40."]},
+{id:"x46",s:"mix",src:["Mixed · Monopoly vs Cournot","Mixtas · Monopolio vs Cournot"],
+q:["Same market (P = 120 − Q, MC = 0). If a single monopolist served it, what would Q and P be?","Mismo mercado (P = 120 − Q, CMg = 0). Si lo abasteciera un único monopolista, ¿cuánto serían Q y P?"],
+o:[["Q = 60, P = 60","Q = 80, P = 40","Q = 120, P = 0","Q = 40, P = 80"],["Q = 60, P = 60","Q = 80, P = 40","Q = 120, P = 0","Q = 40, P = 80"]],a:0,
+e:["MR = 120 − 2Q = 0 → Q = 60, P = 60. Compared with the Cournot duopoly (Q = 80, P = 40), the monopoly produces less and charges more.","IMg = 120 − 2Q = 0 → Q = 60, P = 60. Comparado con el duopolio de Cournot (Q = 80, P = 40), el monopolio produce menos y cobra más."]},
+{id:"x47",s:"mix",src:["Mixed · Cournot with n firms","Mixtas · Cournot con n empresas"],
+q:["4 identical Cournot firms, P = 110 − Q, MC = 10. Each firm produces q = (a − c)/(n + 1). What is the market price?","4 empresas iguales a la Cournot, P = 110 − Q, CMg = 10. Cada empresa produce q = (a − c)/(n + 1). ¿Cuál es el precio de mercado?"],
+o:[["30","20","60","10"],["30","20","60","10"]],a:0,
+e:["q = (110 − 10)/5 = 20 per firm → Q = 80 → P = 110 − 80 = 30. More firms → price closer to MC = 10.","q = (110 − 10)/5 = 20 por empresa → Q = 80 → P = 110 − 80 = 30. Más empresas → precio más cerca del CMg = 10."]},
+{id:"x48",s:"mix",src:["Mixed · Nash equilibrium","Mixtas · Equilibrio de Nash"],
+q:["Which statement about Nash equilibrium is correct?","¿Qué afirmación sobre el equilibrio de Nash es correcta?"],
+o:[["It may not be the best outcome for the players together (as in the prisoner's dilemma)","It always maximizes the players' joint payoff","Every game has exactly one","It requires the players to cooperate"],["Puede no ser el mejor resultado para los jugadores en conjunto (como en el dilema del prisionero)","Siempre maximiza el pago conjunto","Todo juego tiene exactamente uno","Exige que los jugadores cooperen"]],a:0,
+e:["In a Nash equilibrium nobody gains by deviating alone, but everyone together could do better (prisoner's dilemma). Some games have several equilibria.","En un equilibrio de Nash nadie gana desviándose solo, pero todos juntos podrían estar mejor (dilema del prisionero). Hay juegos con varios equilibrios."]},
+{id:"x49",s:"mix",src:["Mixed · Payoff matrix","Mixtas · Matriz de pagos"],
+q:["Row player chooses Up (U) or Down (D); column player chooses Left (L) or Right (R). Payoffs (Row, Column):\n(U,L) = (3,3)   (U,R) = (5,1)\n(D,L) = (2,4)   (D,R) = (4,2)\n\nWhat is the Nash equilibrium?","El jugador fila elige Arriba (U) o Abajo (D); el jugador columna elige Izquierda (L) o Derecha (R). Pagos (Fila, Columna):\n(U,L) = (3,3)   (U,R) = (5,1)\n(D,L) = (2,4)   (D,R) = (4,2)\n\n¿Cuál es el equilibrio de Nash?"],
+o:[["(U, L)","(U, R)","(D, L)","(D, R)"],["(U, L)","(U, R)","(D, L)","(D, R)"]],a:0,
+e:["U is dominant for Row (3 > 2 and 5 > 4). Given U, Column prefers L (3 > 1). Check: given L, Row prefers U ✓ → (U, L).","U es dominante para Fila (3 > 2 y 5 > 4). Dado U, Columna prefiere L (3 > 1). Comprobación: dado L, Fila prefiere U ✓ → (U, L)."]},
+{id:"x50",s:"mix",src:["Mixed · Sequential games","Mixtas · Juegos secuenciales"],
+q:["Firm A decides whether to Enter a market or Stay out. If it stays out: A gets 0, incumbent B gets 100. If it enters, B chooses Fight (A: −10, B: 20) or Accommodate (A: 30, B: 40). What happens?","La empresa A decide si Entrar en un mercado o Quedarse fuera. Si se queda fuera: A obtiene 0 y la empresa establecida B, 100. Si entra, B elige Pelear (A: −10, B: 20) o Acomodarse (A: 30, B: 40). ¿Qué ocurre?"],
+o:[["A enters and B accommodates: B's threat to fight is not credible","A stays out because B threatens to fight","A enters and B fights","A stays out and B gets 100"],["A entra y B se acomoda: la amenaza de pelear no es creíble","A se queda fuera porque B amenaza con pelear","A entra y B pelea","A se queda fuera y B obtiene 100"]],a:0,
+e:["Backward induction: if A enters, B prefers Accommodate (40 > 20). Knowing this, A compares 30 (enter) with 0 (stay out) → enters.","Inducción hacia atrás: si A entra, B prefiere acomodarse (40 > 20). Sabiéndolo, A compara 30 (entrar) con 0 (quedarse fuera) → entra."]}
+];
+
+</script>
+<style>
+#ubar{margin-right:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:#fff;flex-wrap:wrap}
+body.auth header{padding:16px 16px 22px}
+body.auth #sub,body.auth #totals{display:none}
+body.auth main{padding-top:48px}
+.lg{max-width:380px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.lg h2{font-size:28px}
+.lg .hint{color:var(--mute);font-size:15px;margin:2px 0 14px}
+.lg label{font-weight:500;font-size:14px;margin-top:10px;color:var(--mute)}
+.lg input[type=email],.lg select{font:inherit;font-size:16px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:50px}
+.lg input:focus,.lg select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px light-dark(#d6e0f7,#1b2a4d)}
+.lg .ck{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin-top:16px;color:var(--ink);cursor:pointer}
+.lg .ck input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acc)}
+.lg .next{border-radius:14px;margin-top:20px}
+.lg .err{color:var(--badink);font-size:13px}
+.lg .err:empty{display:none}
+.lg .next:disabled{opacity:.6}
+.lg.sent{text-align:center;align-items:center}
+.lg.sent p{margin:4px 0}
+.env{width:64px;height:46px;margin-bottom:14px}
+.lg.sent .ghost{max-width:260px}
+</style><style>
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav button{flex:1;border-radius:12px;padding:15px;font-weight:600;min-height:50px}
+.nav .prev{background:none;border:1px solid var(--line)}
+.nav .prev:disabled{opacity:.35;cursor:default}
+.nav .fwd{background:var(--acc);color:#fff;border:0}
+.rs{margin:-6px 0 10px}.rs .link{padding:4px 0}
+.nav .fwd.soft{background:none;color:var(--ink);border:1px solid var(--line)}
+</style>
+<script>
+{
+const Q=[...Q_REAL,...Q_TOPICS,...Q_MIX];
+const UI={
+ h1:["Microeconomics test","Test de Microeconomía"],
+ sub:["Each question is corrected instantly. The ones you miss go to your mistakes list until you get them right.","Corrige cada pregunta al momento. Las que fallas van al registro de fallos hasta que las aciertes."],
+ nq:["questions","preguntas"],done:["answered","respondidas"],inf:["in mistakes","en fallos"],
+ right:["correct","acertadas"],ans:["answered","respondidas"],cont:["Continue at question","Seguir en la pregunta"],fin:["Block finished","Bloque terminado"],
+ fail:["Mistakes","Fallos"],failOn:["Repeat them until the counter reaches zero","Repítelas hasta dejar el contador a cero"],failOff:["No pending mistakes","No tienes fallos pendientes"],
+ failHow:["A question leaves when you get it right","Una pregunta sale al acertarla"],failStart:["Do a block to start","Haz un bloque para empezar"],
+ saved:["Your progress is saved in this browser.","El progreso se guarda en este navegador."],reset:["Delete my progress","Borrar mi progreso"],confirm:["Tap again to confirm","Pulsa otra vez para confirmar"],
+ home:["← Home","← Inicio"],pend:["pending","pendientes"],
+ ok:["✓ Correct","✓ Correcto"],why:["Show explanation","Ver explicación"],
+ no:["✗ Wrong · the correct answer is ","✗ Incorrecto · la correcta es la "],
+ prev:["← Previous","← Anterior"],next:["Next →","Siguiente →"],result:["See result","Ver resultado"],
+ zeroT:["Mistakes at zero","Fallos a cero"],zeroP:["You got every pending question right.","Has acertado todas las preguntas que tenías pendientes."],
+ backHome:["Back to home","Volver al inicio"],of:[" of "," de "],corr:[" correct"," correctas"],
+ unans:[" unanswered"," sin responder"],
+ review:["Review mistakes","Repasar fallos"],again:["Restart test","Reiniciar test"],restart:["↺ Restart test","↺ Reiniciar test"],sure:["Tap again: answers in this block will be cleared (mistakes are kept)","Pulsa otra vez: se borran las respuestas de este bloque (los fallos se mantienen)"],goOn:["Go back to the questions","Volver a las preguntas"]
+};
+const SECS=[
+ {k:"real",t:["Past exams","Exámenes reales"],d:["Past real exams + mock 2025","Exámenes reales pasados + mock 2025"]},
+ {k:"t13",t:["Topics 1–3","Temas 1–3"],d:["Consumer choice, elasticities, production and costs","Elección del consumidor, elasticidades, producción y costes"]},
+ {k:"t46",t:["Topics 4–6","Temas 4–6"],d:["Perfect competition, monopoly and oligopoly","Competencia perfecta, monopolio y oligopolio"]},
+ {k:"mix",t:["Mixed","Mixtas"],d:["50 questions from all topics","50 preguntas de todos los temas"]}
+];
+const KEY="micro-test-v1",LKEY="micro-test-lang";
+let st={wrong:[],seen:{},blocks:{}},L=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.wrong))st={wrong:s.wrong,seen:s.seen||{},blocks:s.blocks||{}}}catch(e){}
+try{if(localStorage.getItem(LKEY)==="es")L=1}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+st.wrong=st.wrong.filter(id=>byId[id]);
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=k=>UI[k][L];
+const LET="ABCDE";
+let run=null,view="home";
+
+const listOf=k=>Q.filter(q=>q.s===k).map(q=>q.id);
+const blk=k=>st.blocks[k]||(st.blocks[k]={ans:{},ord:{},pos:0});
+function shuffled(q){const o=q.o[0].map((_,i)=>i);if(q.s!=="real")for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+
+function header(){
+ document.documentElement.lang=L?"es":"en";
+ document.getElementById("h1").textContent=t("h1");
+ document.getElementById("sub").textContent=t("sub");
+ document.getElementById("l-en").setAttribute("aria-pressed",L===0);
+ document.getElementById("l-es").setAttribute("aria-pressed",L===1);
+ const done=Object.keys(st.seen).filter(id=>byId[id]).length;
+ document.getElementById("totals").innerHTML=`<span class="chip">${Q.length} ${t("nq")}</span><span class="chip">${done} ${t("done")}</span><span class="chip">${st.wrong.length} ${t("inf")}</span>`;
+}
+
+function home(){
+ run=null;view="home";header();
+ const cards=SECS.map(s=>{
+  const ids=listOf(s.k),b=st.blocks[s.k]||{ans:{},pos:0};
+  const nA=ids.filter(id=>id in b.ans).length,nOk=ids.filter(id=>b.ans[id]===byId[id].a).length;
+  const pct=Math.round(nA/ids.length*100);
+  const where=nA===0?"":(b.pos>=ids.length?t("fin"):`${t("cont")} ${b.pos+1}`);
+  return `<button class="sec" data-k="${s.k}"><h2>${s.t[L]}</h2><span class="sub">${s.d[L]}</span><span class="n">${ids.length}</span><span class="sub">${nA}/${ids.length} ${t("ans")} · ${nOk} ${t("right")}${where?` · ${where}`:""}</span><span class="prog"><i style="width:${pct}%"></i></span></button>`;
+ }).join("");
+ const n=st.wrong.length;
+ app.innerHTML=`<div class="grid">${cards}<button class="sec fail ${n?"":"zero"}" data-k="fail"><h2>${t("fail")}</h2><span class="sub">${n?t("failOn"):t("failOff")}</span><span class="n">${n}</span><span class="sub">${n?t("failHow"):t("failStart")}</span></button></div>
+ <p class="note">${t("saved")} <button class="link" id="reset">${t("reset")}</button></p>`;
+ app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>start(b.dataset.k));
+ document.getElementById("reset").onclick=()=>{const b=document.getElementById("reset");if(b.dataset.c){st={wrong:[],seen:{},blocks:{}};save();home()}else{b.dataset.c=1;b.textContent=t("confirm")}};
+}
+
+function start(k,fresh){
+ if(k==="fail"){
+  if(!st.wrong.length)return;
+  run={k,list:[...st.wrong],i:0,total:st.wrong.length,ans:null,ord:null};
+  failLoad();return;
+ }
+ if(fresh)st.blocks[k]={ans:{},ord:{},pos:0};
+ const b=blk(k),list=listOf(k);
+ run={k,list,i:Math.min(b.pos,list.length)};
+ save();
+ if(run.i>=list.length)return finish();
+ go(run.i);
+}
+function title(){return run.k==="fail"?t("fail"):SECS.find(s=>s.k===run.k).t[L]}
+
+/* bloques normales: navegación libre */
+function go(i){
+ run.i=i;run.showWhy=false;
+ const q=byId[run.list[i]],b=blk(run.k);
+ if(!b.ord[q.id]){b.ord[q.id]=shuffled(q);save()}
+ view="quiz";render();window.scrollTo({top:0});
+}
+/* fallos: cola */
+function failLoad(){
+ if(!st.wrong.length)return finish();
+ if(run.i>=run.list.length){run.list=[...st.wrong];run.i=0}
+ const q=byId[run.list[run.i]];
+ run.ans=null;run.showWhy=false;run.ord=shuffled(q);
+ view="quiz";render();window.scrollTo({top:0});
+}
+
+function cur(){
+ const q=byId[run.list[run.i]];
+ if(run.k==="fail")return{q,ord:run.ord,ans:run.ans};
+ const b=blk(run.k);return{q,ord:b.ord[q.id],ans:q.id in b.ans?b.ans[q.id]:null};
+}
+
+function render(){
+ header();
+ const {q,ord,ans}=cur(),fail=run.k==="fail";
+ const b=fail?null:blk(run.k);
+ const nA=fail?0:run.list.filter(id=>id in b.ans).length;
+ const pos=fail?`${st.wrong.length} ${t("pend")}`:`${run.i+1} / ${run.list.length}`;
+ const pr=fail?Math.round((run.total-st.wrong.length)/run.total*100):Math.round(nA/run.list.length*100);
+ const opts=ord.map((i,p)=>{let c="";if(ans!=null){if(i===q.a)c="ok";else if(i===ans)c="no"}
+  return `<button class="opt ${c}" data-i="${i}" data-p="${p}" ${ans!=null?"disabled":""}><b>${LET[p]}</b><span>${esc(q.o[L][i])}</span></button>`}).join("");
+ let fb="";
+ if(ans!=null){
+  fb=ans===q.a?`<div class="fb ok"><strong>${t("ok")}</strong>${run.showWhy?`<p>${esc(q.e[L])}</p>`:`<button class="link" id="why" style="color:inherit">${t("why")}</button>`}</div>`
+   :`<div class="fb no"><strong>${t("no")}${LET[ord.indexOf(q.a)]}</strong><p>${esc(q.e[L])}</p></div>`;
+ }
+ const last=!fail&&run.i+1>=run.list.length;
+ const nav=fail
+  ?(ans!=null?`<div class="nav"><button class="fwd" id="next">${t("next")}</button></div>`:"")
+  :`<div class="nav"><button class="prev" id="prev" ${run.i===0?"disabled":""}>${t("prev")}</button><button class="fwd ${ans==null?"soft":""}" id="next">${last?t("result"):t("next")}</button></div>`;
+ app.innerHTML=`<div class="top"><button class="back" id="back">${t("home")}</button><span class="t">${esc(title())}</span><span class="c">${pos}</span></div>
+ ${fail?"":`<div class="rs"><button class="link" id="restart">${t("restart")}</button></div>`}
+ <div class="qprog"><i style="width:${pr}%"></i></div>
+ <span class="src">${esc(q.src[L])}</span>
+ <p class="q">${esc(q.q[L])}</p>
+ <div class="opts">${opts}</div><div id="fb">${fb}</div>${nav}`;
+ document.getElementById("back").onclick=home;
+ if(ans==null)app.querySelectorAll(".opt").forEach(x=>x.onclick=()=>answer(q,+x.dataset.i));
+ const w=document.getElementById("why");if(w)w.onclick=()=>{run.showWhy=true;render()};
+ const p=document.getElementById("prev");if(p)p.onclick=()=>{if(run.i>0)go(run.i-1)};
+ const n=document.getElementById("next");if(n)n.onclick=fwd;
+ const r=document.getElementById("restart");if(r)r.onclick=()=>{if(r.dataset.c)start(run.k,true);else{r.dataset.c=1;r.textContent=t("sure")}};
+}
+function fwd(){
+ if(run.k==="fail"){run.i++;return failLoad()}
+ if(run.i+1>=run.list.length)return finish();
+ go(run.i+1);
+}
+
+function answer(q,i){
+ const good=i===q.a,inW=st.wrong.includes(q.id);
+ st.seen[q.id]=good?"ok":"no";
+ if(good){if(inW)st.wrong=st.wrong.filter(x=>x!==q.id)}
+ else{st.wrong=st.wrong.filter(x=>x!==q.id);st.wrong.push(q.id)}
+ if(run.k==="fail")run.ans=i;
+ else{const b=blk(run.k);b.ans[q.id]=i;b.pos=Math.max(b.pos||0,run.i+1)}
+ run.showWhy=false;save();render();
+ const n=document.getElementById("next");if(n)n.focus({preventScroll:true});
+ document.getElementById("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function finish(){
+ view="end";header();
+ if(run.k==="fail"){
+  app.innerHTML=`<div class="end"><div class="big">0</div><h2>${t("zeroT")}</h2><p>${t("zeroP")}</p><button class="next" id="h">${t("backHome")}</button></div>`;
+ }else{
+  const b=blk(run.k),ids=run.list;
+  const nA=ids.filter(id=>id in b.ans).length,nOk=ids.filter(id=>b.ans[id]===byId[id].a).length;
+  const pct=Math.round(nOk/ids.length*100),n=st.wrong.length,miss=ids.length-nA;
+  app.innerHTML=`<div class="end"><div class="big">${pct}%</div><h2>${nOk}${t("of")}${ids.length}${t("corr")}</h2><p>${esc(title())}${miss?` · ${miss}${t("unans")}`:""}</p>
+  ${n?`<button class="next" id="f">${t("review")} (${n})</button>`:""}<button class="ghost" id="g">${t("goOn")}</button><button class="ghost" id="r">${t("again")}</button><button class="ghost" id="h">${t("backHome")}</button></div>`;
+  const f=document.getElementById("f");if(f)f.onclick=()=>start("fail");
+  document.getElementById("r").onclick=()=>start(run.k,true);
+  document.getElementById("g").onclick=()=>{const first=ids.findIndex(id=>!(id in b.ans));go(first<0?0:first)};
+ }
+ document.getElementById("h").onclick=home;
+}
+
+function setLang(l){
+ L=l;try{localStorage.setItem(LKEY,l?"es":"en")}catch(e){}
+ if(view==="quiz")render();else if(view==="end")finish();else home();
+}
+document.getElementById("l-en").onclick=()=>setLang(0);
+document.getElementById("l-es").onclick=()=>setLang(1);
+
+document.addEventListener("keydown",e=>{
+ if(view!=="quiz"||e.target.closest(".lang"))return;
+ if(e.key==="ArrowLeft"){const p=document.getElementById("prev");if(p&&!p.disabled){e.preventDefault();p.click()}return}
+ const n=document.getElementById("next");
+ if(n&&(e.key==="Enter"||e.key==="ArrowRight")){e.preventDefault();n.click();return}
+ const p=LET.indexOf(e.key.toUpperCase());
+ const b=p<0?null:app.querySelector(`.opt[data-p="${p}"]:not(:disabled)`);
+ if(b)b.click();
+});
+
+
+/* ===== ENTRADA CON CORREO DE CUNEF (sin cuentas) ===== */
+const CFG={sheet:"",domain:"@cunef.edu",subject:"micro"};
+const DEGREES=["ECO","EMPyTEC","IBE","ADE","DADE"],OTHER=["Other","Otro"];
+const UKEY="micro-test-user";
+Object.assign(UI,{
+ lgT:["To save your progress","Para guardar tu progreso"],
+ lgP:["Just your CUNEF email. No password.","Solo tu correo de CUNEF. Sin contraseña."],
+ email:["Your CUNEF email","Tu correo de CUNEF"],deg:["Your degree","Tu carrera"],degPick:["Choose","Elige"],
+ consent:["Let me know about new tests","Avísame de nuevos tests"],
+ enter:["Start","Entrar"],
+ errMail:["Your email must end in @cunef.edu","El correo tiene que acabar en @cunef.edu"],errDeg:["Choose your degree","Elige tu carrera"],
+ out:["Change email","Cambiar correo"]
+});
+let user=null;
+try{user=JSON.parse(localStorage.getItem(UKEY)||"null")}catch(e){}
+
+function userBar(){
+ const h=document.querySelector(".hrow");let u=document.getElementById("ubar");
+ if(!user){if(u)u.remove();return}
+ if(!u){u=document.createElement("div");u.id="ubar";h.prepend(u)}
+ u.innerHTML=`<span>${esc(user.email)}</span> <button class="link" id="out" style="color:var(--lime)">${t("out")}</button>`;
+ document.getElementById("out").onclick=()=>{user=null;try{localStorage.removeItem(UKEY)}catch(e){}userBar();login()};
+}
+
+function login(){
+ view="login";run=null;
+ document.body.classList.add("auth");
+ document.documentElement.lang=L?"es":"en";
+ document.getElementById("h1").textContent=t("h1");
+ document.getElementById("l-en").setAttribute("aria-pressed",L===0);
+ document.getElementById("l-es").setAttribute("aria-pressed",L===1);
+ document.getElementById("totals").innerHTML="";
+ app.innerHTML=`<form class="lg" id="lgf" novalidate>
+ <h2>${t("lgT")}</h2><p class="hint">${t("lgP")}</p>
+ <label for="em">${t("email")}</label>
+ <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="nombre${CFG.domain}">
+ <span class="err" id="em-e"></span>
+ <label for="dg">${t("deg")}</label>
+ <select id="dg"><option value="">${t("degPick")}</option>${DEGREES.map(d=>`<option>${d}</option>`).join("")}<option value="Other">${OTHER[L]}</option></select>
+ <span class="err" id="dg-e"></span>
+ <label class="ck"><input type="checkbox" id="cs"><span>${t("consent")}</span></label>
+ <button class="next" id="go" type="submit">${t("enter")}</button>
+ </form>`;
+ const f=document.getElementById("lgf"),em=document.getElementById("em"),dg=document.getElementById("dg");
+ em.oninput=()=>document.getElementById("em-e").textContent="";
+ dg.onchange=()=>document.getElementById("dg-e").textContent="";
+ f.onsubmit=e=>{
+  e.preventDefault();
+  const mail=em.value.trim().toLowerCase(),deg=dg.value,cons=document.getElementById("cs").checked;
+  let bad=false;
+  if(!/^[^@\s]+@cunef\.edu$/.test(mail)){document.getElementById("em-e").textContent=t("errMail");bad=true}
+  if(!deg){document.getElementById("dg-e").textContent=t("errDeg");bad=true}
+  if(bad)return;
+  user={email:mail,degree:deg,consent:cons};
+  try{localStorage.setItem(UKEY,JSON.stringify(user))}catch(x){}
+  if(CFG.sheet){
+   try{fetch(CFG.sheet,{method:"POST",mode:"no-cors",body:new URLSearchParams({email:mail,degree:deg,consent:cons?"yes":"no",lang:L?"es":"en",subject:CFG.subject})})}catch(x){}
+  }
+  home();
+ };
+}
+
+const _home=home;home=function(){if(!user)return login();document.body.classList.remove("auth");_home();userBar()};
+const _setLang=setLang;
+document.getElementById("l-en").onclick=()=>{if(view==="login"){L=0;try{localStorage.setItem(LKEY,"en")}catch(e){}login()}else _setLang(0)};
+document.getElementById("l-es").onclick=()=>{if(view==="login"){L=1;try{localStorage.setItem(LKEY,"es")}catch(e){}login()}else _setLang(1)};
+home();
+}
+</script>
+
+
+</body>
+</html>
