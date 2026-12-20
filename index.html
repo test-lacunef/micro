@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#141a2b,#e8ecf5);--mute:light-dark(#566078,#a0a9bf);--line:light-dark(#dde3ee,#27304a);--card:light-dark(#f4f6fb,#161d2e);--brand:#1d3f8f;--lime:#ffc79a;--acc:#f26b1d;--ok:light-dark(#0f7a4a,#4fd08f);--okbg:light-dark(#e3f4ea,#12301f);--bad:#e5484d;--badbg:light-dark(#ffe9e4,#3a1d17);--badink:light-dark(#a3301c,#ffb3a6)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#141a2b,#e8ecf5);--mute:light-dark(#566078,#a0a9bf);--line:light-dark(#dde3ee,#27304a);--card:light-dark(#f4f6fb,#161d2e);--brand:#1d3f8f;--lime:#ffc79a;--acc:#ff9f1c;--onacc:#1a2d5e;--ok:light-dark(#0f7a4a,#4fd08f);--okbg:light-dark(#e3f4ea,#12301f);--bad:#e5484d;--badbg:light-dark(#ffe9e4,#3a1d17);--badink:light-dark(#a3301c,#ffb3a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -25,7 +25,7 @@ header{background:var(--brand);color:#fff;padding:20px 16px 30px}
 .hrow{display:flex;justify-content:flex-end;margin-bottom:10px}
 .lang{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
 .lang button{background:none;border:0;color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:36px}
-.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 header h1{font-size:clamp(32px,6vw,48px);color:#fff}
 header p{margin:8px 0 0;color:var(--lime);max-width:60ch}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -53,9 +53,11 @@ main{padding:24px 16px 60px}
 .sec.fail.zero{background:var(--card);color:var(--ink);border-color:var(--line)}
 .sec.fail.zero .sub{color:var(--mute)}
 .note{color:var(--mute);font-size:14px;margin-top:22px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 32px}
 .link{background:none;border:0;text-decoration:underline;color:var(--mute);padding:8px 0;font-size:14px}
 </style>
 <main class="wrap" id="app"></main>
+<footer id="ft"></footer>
 
 <style>
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -82,7 +84,7 @@ main{padding:24px 16px 60px}
 .fb.no{background:var(--badbg);color:var(--badink)}
 .fb strong{display:block;font-size:17px;margin-bottom:4px}
 .fb p{margin:6px 0 0;color:var(--ink)}
-.next{margin-top:18px;width:100%;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:15px;font-weight:600;min-height:50px}
+.next{margin-top:18px;width:100%;background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:15px;font-weight:600;min-height:50px}
 .ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;margin-top:10px;min-height:48px}
 .end{text-align:center;padding:30px 0}
 .end .big{font-family:"Inter Tight";font-size:72px;font-weight:700;line-height:1}
@@ -819,7 +821,7 @@ body.auth main{padding-top:48px}
 .nav button{flex:1;border-radius:12px;padding:15px;font-weight:600;min-height:50px}
 .nav .prev{background:none;border:1px solid var(--line)}
 .nav .prev:disabled{opacity:.35;cursor:default}
-.nav .fwd{background:var(--acc);color:#fff;border:0}
+.nav .fwd{background:var(--acc);color:var(--onacc);border:0}
 .rs{margin:-6px 0 10px}.rs .link{padding:4px 0}
 .nav .fwd.soft{background:none;color:var(--ink);border:1px solid var(--line)}
 </style>
@@ -841,6 +843,7 @@ const UI={
  zeroT:["Mistakes at zero","Fallos a cero"],zeroP:["You got every pending question right.","Has acertado todas las preguntas que tenías pendientes."],
  backHome:["Back to home","Volver al inicio"],of:[" of "," de "],corr:[" correct"," correctas"],
  unans:[" unanswered"," sin responder"],
+ notOff:["Student project · Not an official CUNEF website","Proyecto de estudiantes · No es una web oficial de CUNEF"],
  review:["Review mistakes","Repasar fallos"],again:["Restart test","Reiniciar test"],restart:["↺ Restart test","↺ Reiniciar test"],sure:["Tap again: answers in this block will be cleared (mistakes are kept)","Pulsa otra vez: se borran las respuestas de este bloque (los fallos se mantienen)"],goOn:["Go back to the questions","Volver a las preguntas"]
 };
 const SECS=[
@@ -896,7 +899,9 @@ const listOf=k=>Q.filter(q=>q.s===k).map(q=>q.id);
 const blk=k=>st.blocks[k]||(st.blocks[k]={ans:{},ord:{},pos:0});
 function shuffled(q){const o=q.o[0].map((_,i)=>i);if(q.s!=="real")for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
 
+function foot(){document.getElementById("ft").textContent=t("notOff")}
 function header(){
+ foot();
  document.documentElement.lang=L?"es":"en";
  document.getElementById("h1").textContent=t("h1");
  document.getElementById("sub").textContent=t("sub");
@@ -1073,6 +1078,7 @@ function login(){
  document.body.classList.add("auth");
  document.documentElement.lang=L?"es":"en";
  document.getElementById("h1").textContent=t("h1");
+ foot();
  document.getElementById("l-en").setAttribute("aria-pressed",L===0);
  document.getElementById("l-es").setAttribute("aria-pressed",L===1);
  document.getElementById("totals").innerHTML="";
